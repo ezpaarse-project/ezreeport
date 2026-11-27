@@ -58,11 +58,12 @@
               v-if="modelValue && showMissing"
               v-model="modelValue.missing"
               :label="$t('$ezreeport.editor.aggregation.missing:label')"
+              :rules="[(val) => !!val || $t('$ezreeport.required')]"
               :readonly="readonly"
               :disabled="disabled"
               :prepend-icon="mdiTooltipQuestionOutline"
               variant="underlined"
-              hide-details
+              hide-details="auto"
             />
           </v-slide-x-transition>
         </v-col>
@@ -100,6 +101,9 @@
     allowedType?: AggregationType;
   }>();
 
+  // Utils composables
+  const { t } = useI18n();
+
   const aggType = computed({
     get: () => modelValue.value?.type ?? '',
     set: (type) => {
@@ -132,13 +136,15 @@
   });
   /** If we should show the missing values */
   const showMissing = computed({
-    get: () => Boolean(modelValue.value?.missing),
+    get: () => modelValue.value?.missing !== undefined,
     set: (value) => {
       if (!modelValue.value) {
         return;
       }
 
-      modelValue.value.missing = value ? 'Missing' : undefined;
+      modelValue.value.missing = value
+        ? t('$ezreeport.editor.aggregation.missing:default')
+        : undefined;
     },
   });
   /** Is the aggregation a metric one */
