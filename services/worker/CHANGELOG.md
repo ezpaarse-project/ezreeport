@@ -1,5 +1,19 @@
 # ezreeport-worker
 
+## 1.3.1
+
+### Patch Changes
+
+- 7800e56: 🐛 fixed "undefined" label in stacked histograms
+- 20d13ed: 🐛 fixed sort issue when using aggregation as metric in tables
+
+## 1.3.1-rc.0
+
+### Patch Changes
+
+- 7800e56: 🐛 fixed "undefined" label in stacked histograms
+- 20d13ed: 🐛 fixed sort issue when using aggregation as metric in tables
+
 ## 1.3.0
 
 ### Minor Changes
