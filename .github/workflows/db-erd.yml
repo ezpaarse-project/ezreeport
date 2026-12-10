@@ -35,7 +35,7 @@ jobs:
         run: 'curl -X POST -d "$(cat ${{ runner.temp }}/schema.prisma)" -H "Content-Type: text/plain" -H "X-Api-Key: ${{ env.ERD_WS_KEY }}" -o "${{ env.OUT_DIC_PATH }}" ${{ env.ERD_WS }}/dict/\?name\=${{ env.DIC_NAME }}'
 
       - name: Commit files 🚀
-        uses: EndBug/add-and-commit@v9
+        uses: EndBug/add-and-commit@11
         with:
           message: 'docs: updated database documentation[skip ci]'
           default_author: github_actions

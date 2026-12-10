@@ -22,9 +22,11 @@ type Value<T> = T[keyof T];
 
 // {a: {b: 1, c: 2}} => {"a.b": {b: 1, c: 2}, "a.c": {b: 1, c: 2}}
 type FlattenStepOne<T> = {
-  [K in keyof T as K extends string
-    ? IsObject<T[K], `${K}.${keyof T[K] & string}`, K>
-    : K]: IsObject<T[K], { [key in keyof T[K]]: T[K][key] }>;
+  [
+    K in keyof T as K extends string
+      ? IsObject<T[K], `${K}.${keyof T[K] & string}`, K>
+      : K
+  ]: IsObject<T[K], { [key in keyof T[K]]: T[K][key] }>;
 };
 
 // {"a.b": {b: 1, c: 2}, "a.c": {b: 1, c: 2}} => {"a.b": {b: 1}, "a.c": {c: 2}}
