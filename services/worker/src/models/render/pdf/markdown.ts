@@ -7,11 +7,11 @@ import { appLogger } from '~/lib/logger';
 import type { PDFReport } from '~/models/render/pdf/types';
 import type { Position } from '~/models/render/types';
 
-interface MdParams {
+type MdParams = {
   start: Position;
   width: number;
   height: number;
-}
+};
 
 export type InputMdParams = Omit<MdParams, 'width' | 'height' | 'start'>;
 

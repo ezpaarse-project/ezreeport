@@ -15,10 +15,10 @@ import type {
 } from './types';
 import { Membership } from './types';
 
-interface FindOneMembership {
+type FindOneMembership = {
   username: string;
   namespaceId: string;
-}
+};
 
 const logger = appLogger.child({ model: 'memberships', scope: 'models' });
 

@@ -1,8 +1,10 @@
-import type {
-  ClientOptions,
-  estypes as ElasticTypes,
+import type { IncomingHttpHeaders } from 'node:http';
+
+import {
+  Client,
+  type ClientOptions,
+  type estypes as ElasticTypes,
 } from '@elastic/elasticsearch';
-import { Client } from '@elastic/elasticsearch';
 import { merge } from 'lodash';
 
 import type { HeartbeatType } from '@ezreeport/heartbeats/types';
@@ -30,7 +32,7 @@ const clientConfig: ClientOptions = {
   node: {
     url: new URL(url),
   },
-  ssl: {
+  tls: {
     rejectUnauthorized: false,
   },
 };
@@ -55,6 +57,17 @@ function getElasticClient(): Client {
 }
 
 /**
+ * Shorthand to resolve needed headers
+ *
+ * @param opts - Options to resolve headers
+ *
+ * @returns Headers to pass to ES
+ */
+const resolveESHeaders = (opts: { runAs?: string }): IncomingHttpHeaders => ({
+  'es-security-runas-user': opts.runAs,
+});
+
+/**
  * Simplify mapping by flattening object using dot notation
  *
  * @param properties - Elastic raw mapping
@@ -70,7 +83,7 @@ function simplifyMapping(
       res[field] = mapping.type;
     }
 
-    if (mapping.properties) {
+    if ('properties' in mapping && mapping.properties) {
       const sub = simplifyMapping(mapping.properties);
       for (const [subField, type] of Object.entries(sub)) {
         res[`${field}.${subField}`] = type;
@@ -80,6 +93,7 @@ function simplifyMapping(
 
   return res;
 }
+
 /**
  * Ping elastic to check connection
  *
@@ -90,21 +104,23 @@ export async function elasticPing(): Promise<
 > {
   const elastic = getElasticClient();
 
-  const { body } =
-    await elastic.cluster.stats<ElasticTypes.ClusterStatsResponse>();
+  const {
+    nodes: { versions, fs },
+    cluster_name,
+  } = await elastic.cluster.stats();
 
   return {
     filesystems: [
       {
-        available: body.nodes.fs.available_in_bytes,
+        available: fs.available_in_bytes ?? 0,
         name: 'elastic',
-        total: body.nodes.fs.total_in_bytes,
-        used: body.nodes.fs.total_in_bytes - body.nodes.fs.available_in_bytes,
+        total: fs.total_in_bytes ?? 0,
+        used: (fs.total_in_bytes ?? 0) - (fs.available_in_bytes ?? 0),
       },
     ],
-    hostname: body.cluster_name,
+    hostname: cluster_name,
     service: 'elastic',
-    version: body.nodes.versions.at(0),
+    version: versions.at(0),
   };
 }
 
@@ -118,21 +134,15 @@ export async function elasticPing(): Promise<
 export async function elasticListIndices(runAs?: string): Promise<string[]> {
   const elastic = getElasticClient();
 
-  const headers: Record<string, unknown> = {};
-  if (runAs) {
-    headers['es-security-runas-user'] = runAs;
-  }
-
-  const { body } =
-    await elastic.indices.resolveIndex<ElasticTypes.IndicesResolveIndexResponse>(
-      { name: '*' },
-      { headers }
-    );
+  const { indices, aliases } = await elastic.indices.resolveIndex(
+    { name: '*' },
+    { headers: resolveESHeaders({ runAs }) }
+  );
 
   const hiddenRegex = /^\./v;
   return [
-    ...body.indices.map((index) => index.name),
-    ...body.aliases.map((alias) => alias.name),
+    ...indices.map((index) => index.name),
+    ...aliases.map((alias) => alias.name),
   ].filter((name) => !hiddenRegex.test(name));
 }
 
@@ -150,16 +160,10 @@ export async function elasticIndexMapping(
 ): Promise<Record<string, string>> {
   const elastic = getElasticClient();
 
-  const headers: Record<string, unknown> = {};
-  if (runAs) {
-    headers['es-security-runas-user'] = runAs;
-  }
-
-  const { body } =
-    await elastic.indices.getMapping<ElasticTypes.IndicesGetMappingResponse>(
-      { index: indexName },
-      { headers }
-    );
+  const { body } = await elastic.indices.getMapping(
+    { index: indexName },
+    { headers: resolveESHeaders({ runAs }) }
+  );
 
   // Keep all the keys of all the indices
   const mappings = Object.values(body).map(
@@ -175,21 +179,15 @@ export async function elasticResolveIndex(
 ): Promise<string[]> {
   const elastic = getElasticClient();
 
-  const headers: Record<string, unknown> = {};
-  if (runAs) {
-    headers['es-security-runas-user'] = runAs;
-  }
-
   try {
-    const { body } =
-      await elastic.indices.resolveIndex<ElasticTypes.IndicesResolveIndexResponse>(
-        { name: index },
-        { headers }
-      );
+    const { indices, aliases } = await elastic.indices.resolveIndex(
+      { name: index },
+      { headers: resolveESHeaders({ runAs }) }
+    );
 
     return [
-      ...body.indices.map((indx) => indx.name),
-      ...body.aliases.map((alias) => alias.name),
+      ...indices.map((indx) => indx.name),
+      ...aliases.map((alias) => alias.name),
     ].toSorted((nameA, nameB) => nameA.localeCompare(nameB));
   } catch (error) {
     const elasticError = error as {

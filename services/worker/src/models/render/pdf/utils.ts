@@ -5,18 +5,18 @@ import { Image } from 'canvas';
 import { jsPDF } from 'jspdf';
 
 // oxlint-disable-next-line id-length
-interface Area {
+type Area = {
   x: number;
   y: number;
   width: number;
   height: number;
-}
+};
 
-export interface PDFLoadedImageAsset {
+export type PDFLoadedImageAsset = {
   data: string;
   width: number;
   height: number;
-}
+};
 
 /**
  * Loads an image with some info

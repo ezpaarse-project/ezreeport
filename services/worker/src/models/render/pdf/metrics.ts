@@ -10,33 +10,33 @@ import type { Area, Position, Size } from '~/models/render/types';
 import TemplateError from '~/models/generation/errors';
 import RenderError from '~/models/render/errors';
 
-interface MetricLabel {
+type MetricLabel = {
   text: string;
   data?: string; // Will be linked at some point
   format?: {
     type: 'date' | 'number';
     params?: string[];
   };
-}
+};
 
-interface MetricParams {
+type MetricParams = {
   // Auto fields
   start: Position;
   width: number;
   height: number;
   // Figure specific
   labels?: MetricLabel[];
-}
+};
 
 export type InputMetricParams = Omit<
   MetricParams,
   'width' | 'height' | 'start'
 >;
 
-interface MetricDefault {
+type MetricDefault = {
   font: Font;
   fontSize: number;
-}
+};
 
 /**
  * Format given value into date using given params

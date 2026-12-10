@@ -28,7 +28,7 @@ export type CustomLayer = Omit<Layer, 'mark'> & {
   mark: Omit<Layer['mark'], 'type'>;
 };
 
-export interface VegaParams {
+export type VegaParams = {
   // Auto fields
   /**
    * Width of the graph, should match PDF viewport
@@ -55,19 +55,19 @@ export interface VegaParams {
     showLabel?: boolean;
     minValue?: number;
   };
-}
+};
 
-interface ArcRadius {
+type ArcRadius = {
   outer: number;
   inner: number;
   center: number;
-}
+};
 
-interface PartialFigureSpec {
+type PartialFigureSpec = {
   layer: Layer[];
   encoding: Encoding;
   data?: unknown[];
-}
+};
 
 /**
  * Ratio between outer and inner radius.

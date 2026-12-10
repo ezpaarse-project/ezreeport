@@ -9,21 +9,21 @@ export type FetchResultValue = string | number | boolean;
 
 type EsResponse = ElasticTypes.MsearchResponseItem<Record<string, unknown>>;
 type EsAggregationResult = Record<string, ElasticTypes.AggregationsAggregate>;
-interface EsBucket {
+type EsBucket = {
   key: FetchResultValue;
   [x: string]: unknown;
-}
+};
 
 /**
  * Item of data fetched
  */
-export interface FetchResultItem {
+export type FetchResultItem = {
   key: FetchResultValue;
   keyAsString?: string;
   value: FetchResultValue;
   valueAsString?: string;
   [x: string]: FetchResultValue | undefined;
-}
+};
 
 /**
  * Asserts that the ES response contains no errors, and have actual usable data

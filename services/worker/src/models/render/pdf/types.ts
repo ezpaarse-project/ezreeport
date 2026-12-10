@@ -3,14 +3,14 @@ import type { jsPDF as PDF } from 'jspdf';
 import type { Interval } from '@ezreeport/dates';
 import type { TemplateLocaleType } from '@ezreeport/models/templates';
 
-export interface JSPDFRegisterableFont {
+export type JSPDFRegisterableFont = {
   path: string;
   family: string;
   weight?: string;
   style?: string;
-}
+};
 
-export interface PDFReportInit {
+export type PDFReportInit = {
   /**
    * JsPDF instance
    */
@@ -41,7 +41,7 @@ export interface PDFReportInit {
     bottom: number;
     right: number;
   };
-}
+};
 
 export type PDFReport = PDFReportInit & {
   /**
@@ -60,7 +60,7 @@ export type PDFReport = PDFReportInit & {
   render: () => PDFResult;
 };
 
-export interface PDFResult {
+export type PDFResult = {
   pageCount: number;
   data: Buffer;
-}
+};

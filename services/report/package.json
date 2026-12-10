@@ -27,7 +27,7 @@
     "pino": "catalog:"
   },
   "devDependencies": {
-    "@elastic/elasticsearch": "^7",
+    "@elastic/elasticsearch": "^8",
     "@ezreeport/config": "workspace:*",
     "@ezreeport/database": "workspace:*",
     "@ezreeport/dates": "workspace:*",

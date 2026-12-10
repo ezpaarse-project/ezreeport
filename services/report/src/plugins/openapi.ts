@@ -17,10 +17,10 @@ export const schemas = {
   },
 };
 
-interface PluginOptions {
+type PluginOptions = {
   transform?: FastifyDynamicSwaggerOptions['transform'];
   transformObject?: FastifyDynamicSwaggerOptions['transformObject'];
-}
+};
 
 const OPENAPI_INFOS = {
   contact: {

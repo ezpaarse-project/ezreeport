@@ -9,13 +9,13 @@ import { appLogger } from '~/lib/logger';
 import type { FetchResultItem } from '~/models/fetch/results';
 import type { PDFReport } from '~/models/render/pdf/types';
 
-interface TableColumn {
+type TableColumn = {
   header: string;
   metric?: boolean;
   styles: Partial<AutoTable.Styles>;
-}
+};
 
-export interface TableParams {
+export type TableParams = {
   tableWidth?: number;
   startY?: number;
   margin?: AutoTable.MarginPaddingInput;
@@ -25,7 +25,7 @@ export interface TableParams {
   title?: string;
   columns?: TableColumn[];
   total?: boolean;
-}
+};
 
 const logger = appLogger.child({ scope: 'jspdf' });
 

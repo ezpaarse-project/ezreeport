@@ -15,7 +15,7 @@ import FetchError from './errors';
 import { prepareEsQuery } from './filters';
 import { handleEsResponse } from './results';
 
-interface ElasticFetchOptionsType {
+type ElasticFetchOptionsType = {
   recurrence: RecurrenceType;
   period: ReportPeriodType;
   auth: {
@@ -25,7 +25,7 @@ interface ElasticFetchOptionsType {
   index: string;
   filters?: FilterType[];
   figures: FigureType[];
-}
+};
 
 // oxlint-disable-next-line id-length
 type FigureWithId = FigureType & { _: { id: number } };
@@ -34,7 +34,7 @@ function prepareRequestsOfFigures(
   options: ElasticFetchOptionsType,
   figure: FigureWithId,
   calendarInterval: 'hour' | 'day' | 'month'
-): ElasticTypes.MsearchMultisearchBody {
+): ElasticTypes.MsearchRequestItem {
   const query = prepareEsQuery(
     // Merge filters
     // oxlint-disable-next-line no-implicit-coercion - TS Guard
@@ -83,37 +83,35 @@ export async function fetchElastic(
     return;
   }
 
-  const requests: ElasticTypes.MsearchMultisearchBody[] = figures.map((fig) =>
+  const requests: ElasticTypes.MsearchRequestItem[] = figures.map((fig) =>
     prepareRequestsOfFigures(options, fig, calendarInterval)
   );
 
-  const responses = await elasticMSearch(
+  const content = await elasticMSearch(
     {
-      body: requests.flatMap((request) => [{}, request]),
       index: options.index,
+      searches: requests.flatMap((request) => [{}, request]),
     },
     options.auth.username
-  )
-    .then(({ body }) => body.responses)
-    .catch(
-      (error) =>
-        new FetchError(
-          error instanceof Error ? error.message : `${error}`,
-          'UnknownError',
-          { esIndex: options.index, esQuery: requests }
-        )
-    );
+  ).catch(
+    (error) =>
+      new FetchError(
+        error instanceof Error ? error.message : `${error}`,
+        'UnknownError',
+        { esIndex: options.index, esQuery: requests }
+      )
+  );
 
-  if (responses instanceof Error) {
-    throw responses;
+  if (content instanceof Error) {
+    throw content;
   }
 
-  for (let index = 0; index < responses.length; index += 1) {
+  for (let index = 0; index < content.responses.length; index += 1) {
     const figureId = figures[index]._.id;
     const figure = options.figures[figureId];
 
     try {
-      figure.data = handleEsResponse(responses[index], figure);
+      figure.data = handleEsResponse(content.responses[index], figure);
     } catch (error) {
       const cause = {
         esIndex: options.index,

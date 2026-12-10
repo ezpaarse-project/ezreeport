@@ -40,7 +40,7 @@ export type RenderEventMap = Record<string, unknown[]> & {
   'render:layout': [layout: LayoutType];
 };
 
-interface FigureRenderOptionsType {
+type FigureRenderOptionsType = {
   figure: FigureType;
   slot: Area;
   grid: TemplateBodyGridType;
@@ -49,7 +49,7 @@ interface FigureRenderOptionsType {
   debug: boolean;
   colorMap: Map<string, string>;
   recurrence: RecurrenceType;
-}
+};
 
 async function renderFigureWithVega(
   doc: PDFReport,
@@ -83,7 +83,7 @@ async function renderFigureWithVega(
   });
 }
 
-interface LayoutRenderOptionsType {
+type LayoutRenderOptionsType = {
   layout: LayoutType;
   slots: Area[];
   grid: TemplateBodyGridType;
@@ -92,7 +92,7 @@ interface LayoutRenderOptionsType {
   debug: boolean;
   colorMap: Map<string, string>;
   recurrence: RecurrenceType;
-}
+};
 
 async function renderLayoutWithVega(
   doc: PDFReport,
@@ -133,7 +133,7 @@ async function renderLayoutWithVega(
   }
 }
 
-export interface VegaRenderOptionsType {
+export type VegaRenderOptionsType = {
   doc: {
     name: string;
     period: ReportPeriodType;
@@ -146,7 +146,7 @@ export interface VegaRenderOptionsType {
   debug: boolean;
   layouts: LayoutType[];
   grid: TemplateBodyGridType;
-}
+};
 
 /**
  * Generate PDF report with Vega
