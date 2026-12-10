@@ -18,9 +18,9 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@ezpaarse-project/oxlint-config": "^0.3.2",
-    "fx": "^39.2.0",
+    "fx": "^40.0.2",
     "lefthook": "^2.3.2",
-    "oxfmt": "^0.60.0",
+    "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "turbo": "^2.11.14"
   },

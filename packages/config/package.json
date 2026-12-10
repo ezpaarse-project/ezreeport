@@ -22,7 +22,7 @@
   "dependencies": {},
   "devDependencies": {
     "@types/node": "catalog:",
-    "config": "^4.4.2",
+    "config": "^5.0.1",
     "typescript": "catalog:dev"
   },
   "engines": {

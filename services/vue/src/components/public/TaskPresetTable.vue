@@ -262,42 +262,40 @@
   );
 
   /** Headers for table */
-  const headers = computed(
-    (): VDataTableHeaders => [
-      {
-        sortable: true,
-        title: t('$ezreeport.name'),
-        value: 'name',
-      },
-      {
-        align: 'center',
-        sortable: true,
-        title: t('$ezreeport.task.recurrence'),
-        value: 'recurrence',
-      },
-      {
-        align: 'center',
-        title: t('$ezreeport.template.locale'),
-        value: 'template.locale',
-      },
-      {
-        sortable: true,
-        title: t('$ezreeport.updatedAt'),
-        value: 'updatedAt',
-      },
-      {
-        align: 'center',
-        sortable: true,
-        title: t('$ezreeport.template.hidden'),
-        value: 'hidden',
-      },
-      {
-        align: 'center',
-        title: t('$ezreeport.actions'),
-        value: '_actions',
-      },
-    ]
-  );
+  const headers = computed((): VDataTableHeaders => [
+    {
+      sortable: true,
+      title: t('$ezreeport.name'),
+      value: 'name',
+    },
+    {
+      align: 'center',
+      sortable: true,
+      title: t('$ezreeport.task.recurrence'),
+      value: 'recurrence',
+    },
+    {
+      align: 'center',
+      title: t('$ezreeport.template.locale'),
+      value: 'template.locale',
+    },
+    {
+      sortable: true,
+      title: t('$ezreeport.updatedAt'),
+      value: 'updatedAt',
+    },
+    {
+      align: 'center',
+      sortable: true,
+      title: t('$ezreeport.template.hidden'),
+      value: 'hidden',
+    },
+    {
+      align: 'center',
+      title: t('$ezreeport.actions'),
+      value: '_actions',
+    },
+  ]);
 
   const selectedTaskPresetIds = computed({
     get: () => selectedTaskPresets.value.map((taskPreset) => taskPreset.id),

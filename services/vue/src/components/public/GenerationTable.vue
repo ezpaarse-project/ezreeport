@@ -219,56 +219,54 @@
     }
   });
 
-  const headers = computed(
-    (): VDataTableHeaders => [
-      {
-        title: t('$ezreeport.generations.task'),
-        value: 'task.name',
-      },
-      {
-        title: t('$ezreeport.namespace'),
-        value: 'task.namespace.name',
-      },
-      {
-        align: 'center',
-        sortable: true,
-        title: t('$ezreeport.generations.origin'),
-        value: 'origin',
-      },
-      {
-        align: 'center',
-        title: t('$ezreeport.generations.period'),
-        value: '_period',
-      },
-      {
-        align: 'center',
-        sortable: true,
-        title: t('$ezreeport.generations.status'),
-        value: 'status',
-      },
-      {
-        align: 'center',
-        sortable: true,
-        title: t('$ezreeport.generations.progress'),
-        value: 'progress',
-      },
-      {
-        align: 'center',
-        sortable: true,
-        title: t('$ezreeport.generations.duration'),
-        value: 'took',
-      },
-      {
-        sortable: true,
-        title: t('$ezreeport.generations.queued'),
-        value: 'createdAt',
-      },
-      {
-        title: t('$ezreeport.actions'),
-        value: '_actions',
-      },
-    ]
-  );
+  const headers = computed((): VDataTableHeaders => [
+    {
+      title: t('$ezreeport.generations.task'),
+      value: 'task.name',
+    },
+    {
+      title: t('$ezreeport.namespace'),
+      value: 'task.namespace.name',
+    },
+    {
+      align: 'center',
+      sortable: true,
+      title: t('$ezreeport.generations.origin'),
+      value: 'origin',
+    },
+    {
+      align: 'center',
+      title: t('$ezreeport.generations.period'),
+      value: '_period',
+    },
+    {
+      align: 'center',
+      sortable: true,
+      title: t('$ezreeport.generations.status'),
+      value: 'status',
+    },
+    {
+      align: 'center',
+      sortable: true,
+      title: t('$ezreeport.generations.progress'),
+      value: 'progress',
+    },
+    {
+      align: 'center',
+      sortable: true,
+      title: t('$ezreeport.generations.duration'),
+      value: 'took',
+    },
+    {
+      sortable: true,
+      title: t('$ezreeport.generations.queued'),
+      value: 'createdAt',
+    },
+    {
+      title: t('$ezreeport.actions'),
+      value: '_actions',
+    },
+  ]);
 
   async function restartGen(gen: Generation): Promise<void> {
     try {

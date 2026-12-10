@@ -31,7 +31,6 @@ const preview: Preview = {
   ],
   globalTypes: {
     locale: {
-      defaultValue: 'en',
       description: 'Locale',
       name: 'Locale',
       toolbar: {
@@ -43,7 +42,6 @@ const preview: Preview = {
       },
     },
     theme: {
-      defaultValue: 'light',
       description: 'Theme',
       name: 'Theme',
       toolbar: {
@@ -58,13 +56,6 @@ const preview: Preview = {
   initialGlobals: {
     locale: 'en',
     theme: 'light',
-  },
-  parameters: {
-    options: {
-      storySort: {
-        order: ['Intro', 'Public', '*', 'Template Editor', 'Utils'],
-      },
-    },
   },
   tags: ['autodocs'],
 };

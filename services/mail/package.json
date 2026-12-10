@@ -39,7 +39,7 @@
     "@types/nodemailer": "^8.0.2",
     "@types/nunjucks": "^3.2.6",
     "mjml": "^5.4.1",
-    "nodemailer": "^9.1.1",
+    "nodemailer": "^10.6.5",
     "nunjucks": "^3.2.4",
     "pino-pretty": "catalog:dev",
     "tsdown": "catalog:build",

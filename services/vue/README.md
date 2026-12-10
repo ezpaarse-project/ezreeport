@@ -20,21 +20,18 @@ npm i --save @ezpaarse-project/ezreeport-vue
 In order to use ezreeport components, you need to register the plugin in your Vue application :
 
 ```js
-import { createApp } from 'vue';
-
+import ezreeportVue from '@ezpaarse-project/ezreeport-vue';
 import '@mdi/font/css/materialdesignicons.css';
 import 'vuetify/styles';
-import { en as vuetifyEn, fr as vuetifyFr } from 'vuetify/locale';
-import { createVuetify } from 'vuetify';
-
-import { createI18n } from 'vue-i18n';
-
-import '@ezpaarse-project/ezreeport-vue/style.css';
 import {
   en as ezrEn,
   fr as ezrFr,
 } from '@ezpaarse-project/ezreeport-vue/locale';
-import ezreeportVue from '@ezpaarse-project/ezreeport-vue';
+import { createApp } from 'vue';
+import { createI18n } from 'vue-i18n';
+import '@ezpaarse-project/ezreeport-vue/style.css';
+import { createVuetify } from 'vuetify';
+import { en as vuetifyEn, fr as vuetifyFr } from 'vuetify/locale';
 
 const app = createApp({/* ... */});
 
@@ -96,9 +93,10 @@ You can use nuxt modules like `vuetify-nuxt-module` ([npm](https://www.npmjs.com
 Add plugin config into `plugins/ezreeport.ts` :
 
 ```ts
+import ezreeportVue from '@ezpaarse-project/ezreeport-vue';
+
 // plugins/ezreeport.js|ts
 import { defineNuxtPlugin } from '#imports';
-import ezreeportVue from '@ezpaarse-project/ezreeport-vue';
 
 export default defineNuxtPlugin({
   async setup(nuxtApp) {

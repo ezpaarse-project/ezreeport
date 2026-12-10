@@ -50,3 +50,7 @@ syncInjectedDepsAfterScripts:
   - build:js
 
 injectWorkspacePackages: true
+
+permissions:
+  tsdown:
+    skills: false

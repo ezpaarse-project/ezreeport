@@ -259,40 +259,38 @@
   );
 
   /** Headers for table */
-  const headers = computed(
-    (): VDataTableHeaders => [
-      {
-        sortable: true,
-        title: t('$ezreeport.name'),
-        value: 'name',
-      },
-      {
-        align: 'center',
-        title: t('$ezreeport.template.locale'),
-        value: 'locale',
-      },
-      {
-        title: t('$ezreeport.template.tags.title'),
-        value: 'tags',
-      },
-      {
-        sortable: true,
-        title: t('$ezreeport.updatedAt'),
-        value: 'updatedAt',
-      },
-      {
-        align: 'center',
-        sortable: true,
-        title: t('$ezreeport.template.hidden'),
-        value: 'hidden',
-      },
-      {
-        align: 'center',
-        title: t('$ezreeport.actions'),
-        value: '_actions',
-      },
-    ]
-  );
+  const headers = computed((): VDataTableHeaders => [
+    {
+      sortable: true,
+      title: t('$ezreeport.name'),
+      value: 'name',
+    },
+    {
+      align: 'center',
+      title: t('$ezreeport.template.locale'),
+      value: 'locale',
+    },
+    {
+      title: t('$ezreeport.template.tags.title'),
+      value: 'tags',
+    },
+    {
+      sortable: true,
+      title: t('$ezreeport.updatedAt'),
+      value: 'updatedAt',
+    },
+    {
+      align: 'center',
+      sortable: true,
+      title: t('$ezreeport.template.hidden'),
+      value: 'hidden',
+    },
+    {
+      align: 'center',
+      title: t('$ezreeport.actions'),
+      value: '_actions',
+    },
+  ]);
 
   const selectedTemplateIds = computed({
     get: () => selectedTemplates.value.map((template) => template.id),

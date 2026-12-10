@@ -56,7 +56,7 @@ export function getFilename(data: MailReportQueueDataType): string {
   return filename;
 }
 
-export function sendMail(options: MailOptions): Promise<void> {
+export async function sendMail(options: MailOptions): Promise<void> {
   const attachments: Mail.Attachment[] = [
     ...images.map((img) => ({
       cid: img,
@@ -66,12 +66,12 @@ export function sendMail(options: MailOptions): Promise<void> {
     ...(options.attachments ?? []),
   ];
 
-  return getMailer().sendMail({
-    from: sender,
-    to: options.to,
-    cc: options.cc,
+  await getMailer().sendMail({
     bcc: options.bcc,
+    cc: options.cc,
+    from: sender,
     subject: options.subject,
+    to: options.to,
     ...options.body,
     attachments,
   });

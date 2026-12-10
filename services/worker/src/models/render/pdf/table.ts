@@ -130,15 +130,14 @@ export function addTableToPDF(
 
   // Print table
   AutoTable.autoTable(doc.pdf, {
-    body: tableData.map(
-      (item): AutoTable.RowInput =>
-        columns.map((col): AutoTable.CellDef => {
-          let { value } = item;
-          if (!col.metric) {
-            value = item[col.header] ?? '';
-          }
-          return { content: `${value}`, styles: col.styles };
-        })
+    body: tableData.map((item): AutoTable.RowInput =>
+      columns.map((col): AutoTable.CellDef => {
+        let { value } = item;
+        if (!col.metric) {
+          value = item[col.header] ?? '';
+        }
+        return { content: `${value}`, styles: col.styles };
+      })
     ),
     columns: columns.map((col) => ({
       header: {

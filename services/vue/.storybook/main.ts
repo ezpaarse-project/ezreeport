@@ -80,6 +80,7 @@ const config: StorybookConfig = {
       },
     });
   },
+  storySorts: [{ order: ['Intro', 'Public', '*', 'Template Editor', 'Utils'] }],
 };
 
 // oxlint-disable-next-line no-default-export

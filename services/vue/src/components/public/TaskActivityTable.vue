@@ -199,28 +199,26 @@
   );
 
   /** Headers for table */
-  const headers = computed(
-    (): VDataTableHeaders => [
-      {
-        title: t('$ezreeport.task-activity.task'),
-        value: 'task.name',
-      },
-      {
-        title: t('$ezreeport.namespace'),
-        value: 'task.namespace.name',
-      },
-      {
-        align: 'center',
-        title: t('$ezreeport.task-activity.type'),
-        value: 'type',
-      },
-      {
-        sortable: true,
-        title: t('$ezreeport.task-activity.date'),
-        value: 'createdAt',
-      },
-    ]
-  );
+  const headers = computed((): VDataTableHeaders => [
+    {
+      title: t('$ezreeport.task-activity.task'),
+      value: 'task.name',
+    },
+    {
+      title: t('$ezreeport.namespace'),
+      value: 'task.namespace.name',
+    },
+    {
+      align: 'center',
+      title: t('$ezreeport.task-activity.type'),
+      value: 'type',
+    },
+    {
+      sortable: true,
+      title: t('$ezreeport.task-activity.date'),
+      value: 'createdAt',
+    },
+  ]);
 
   const periodRange = computed({
     get: () => {

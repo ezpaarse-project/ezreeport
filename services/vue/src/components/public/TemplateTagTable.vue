@@ -194,20 +194,18 @@
   );
 
   /** Headers for table */
-  const headers = computed(
-    (): VDataTableHeaders => [
-      {
-        sortable: true,
-        title: t('$ezreeport.name'),
-        value: 'name',
-      },
-      {
-        align: 'center',
-        title: t('$ezreeport.actions'),
-        value: '_actions',
-      },
-    ]
-  );
+  const headers = computed((): VDataTableHeaders => [
+    {
+      sortable: true,
+      title: t('$ezreeport.name'),
+      value: 'name',
+    },
+    {
+      align: 'center',
+      title: t('$ezreeport.actions'),
+      value: '_actions',
+    },
+  ]);
 
   const selectedTagIds = computed({
     get: () => selectedTags.value.map((template) => template.id),
