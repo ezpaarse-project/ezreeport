@@ -25,11 +25,11 @@ export const PaginationQuery = z.object({
  */
 export type PaginationType = z.infer<typeof PaginationQuery>;
 
-export type PaginationMeta = {
+export interface PaginationMeta {
   page: number;
   total: number;
   count: number;
-};
+}
 
 export const zPaginationResponse = <
   Content extends z.ZodSchema,

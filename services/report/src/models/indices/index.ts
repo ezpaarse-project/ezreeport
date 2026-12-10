@@ -14,7 +14,7 @@ import type { IndexType, MappingType } from './types';
 /**
  * Get the elastic user for a namespace
  *
- * @param namespaceId The namespace
+ * @param namespaceId - The namespace
  *
  * @returns The elastic username
  */
@@ -35,8 +35,8 @@ async function getElasticUserForNamespace(
 /**
  * Get all indices
  *
- * @param namespaceId Restrict to namespace
- * @param query Resolve query
+ * @param namespaceId - Restrict to namespace
+ * @param query - Resolve query
  *
  * @returns The list of indices and aliases
  */
@@ -59,8 +59,8 @@ export async function getAllIndices(
 /**
  * Get mapping of an specific index
  *
- * @param index The index
- * @param namespaceId Restrict to namespace
+ * @param index - The index
+ * @param namespaceId - Restrict to namespace
  *
  * @returns The mapping
  */

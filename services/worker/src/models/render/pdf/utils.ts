@@ -5,18 +5,23 @@ import { Image } from 'canvas';
 import { jsPDF } from 'jspdf';
 
 // oxlint-disable-next-line id-length
-type Area = { x: number; y: number; width: number; height: number };
+interface Area {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
 
-export type PDFLoadedImageAsset = {
+export interface PDFLoadedImageAsset {
   data: string;
   width: number;
   height: number;
-};
+}
 
 /**
  * Loads an image with some info
  *
- * @param data Image src
+ * @param data - Image src
  * @returns base64 & other useful information
  */
 export const loadImageAsset = async (
@@ -42,11 +47,11 @@ export const loadImageAsset = async (
 /**
  * Print background & markers of an area. Design for debug purposes, do not use in prod.
  *
- * @param pdf The PDF
- * @param area The area
- * @param bg The background color (default: green)
- * @param marks The mark color (default: red)
- * @param markWidth The mark width (default: 1)
+ * @param pdf - The PDF
+ * @param area - The area
+ * @param bg - The background color (default: green)
+ * @param marks - The mark color (default: red)
+ * @param markWidth - The mark width (default: 1)
  */
 export const drawAreaRef = (
   pdf: jsPDF,
@@ -96,8 +101,8 @@ export const drawAreaRef = (
 /**
  * Schedule a font to be registered in JSPDF
  *
- * @param path Path to the `.ttf` file
- * @param fontFace The description of the font
+ * @param path - Path to the `.ttf` file
+ * @param fontFace - The description of the font
  */
 export async function registerJSPDFFont(
   path: string,

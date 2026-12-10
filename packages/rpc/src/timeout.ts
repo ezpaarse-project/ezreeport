@@ -1,9 +1,9 @@
-export type Timeout = {
+export interface Timeout {
   duration: number;
   start: () => void;
   stop: () => void;
   reset: () => void;
-};
+}
 
 export function setIdleTimeout(
   onIdle: () => void,

@@ -101,7 +101,10 @@
     count?: number;
   }>();
 
-  type Element = { id: string; value: string };
+  interface Element {
+    id: string;
+    value: string;
+  }
 
   const rawElements = ref<Element[]>([]);
 

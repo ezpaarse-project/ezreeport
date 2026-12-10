@@ -61,10 +61,10 @@
   }>();
 
   // Components events
-  const emit = defineEmits<{
+  const emit = defineEmits<
     /** Updated figure */
-    (event: 'update:modelValue', value: MdFigure): void;
-  }>();
+    (event: 'update:modelValue', value: MdFigure) => void
+  >();
 
   /** Rendered markdown */
   const renderedMD = ref('');
@@ -75,7 +75,7 @@
   /**
    * Update the data of the figure
    *
-   * @param data The new data
+   * @param data - The new data
    */
   function updateData(data: string): void {
     const figure = props.modelValue;

@@ -36,20 +36,20 @@ export type HeartbeatConnectedServicePing = () => Promise<
   Omit<HeartbeatType, 'nextAt' | 'updatedAt'>
 >;
 
-export type HeartbeatService = {
+export interface HeartbeatService {
   name: string;
   version: string;
   filesystems?: Record<string, string>;
   connectedServices?: Record<string, HeartbeatConnectedServicePing>;
-};
+}
 
 export type { HeartbeatSender } from './HeartBeat/Sender';
 export type { HeartbeatListener } from './HeartBeat/Listener';
 
-export type HeartbeatFrequency = {
+export interface HeartbeatFrequency {
   self: number;
   connected: {
     min: number;
     max: number;
   };
-};
+}

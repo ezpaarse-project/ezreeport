@@ -175,6 +175,8 @@
 </template>
 
 <script setup lang="ts">
+  import type { FigureAggregation } from '~sdk/helpers/aggregations';
+  import type { TableColumn } from '~sdk/helpers/figures';
   import {
     mdiCounter,
     mdiFormatAlignBottom,
@@ -192,11 +194,10 @@
     mdiRename,
   } from '@mdi/js';
   import {
-    type FigureAggregation,
     aggregationTypes,
     isRawAggregation,
   } from '~sdk/helpers/aggregations';
-  import { type TableColumn, getTableColumnKey } from '~sdk/helpers/figures';
+  import { getTableColumnKey } from '~sdk/helpers/figures';
 
   type VAlign = Exclude<Required<TableColumn>['styles']['valign'], undefined>;
   type HAlign = Exclude<Required<TableColumn>['styles']['halign'], undefined>;
@@ -217,10 +218,10 @@
   }>();
 
   // Components events
-  const emit = defineEmits<{
+  const emit = defineEmits<
     /** Updated label */
-    (event: 'update:modelValue', value: TableColumn): void;
-  }>();
+    (event: 'update:modelValue', value: TableColumn) => void
+  >();
 
   // Util composables
   const { t } = useI18n();

@@ -1,10 +1,10 @@
-import {
-  type ApiResponse,
-  Client,
-  type ClientOptions,
-  type estypes as ElasticTypes,
-  type RequestParams,
+import type {
+  ApiResponse,
+  ClientOptions,
+  estypes as ElasticTypes,
+  RequestParams,
 } from '@elastic/elasticsearch';
+import { Client } from '@elastic/elasticsearch';
 
 import type { HeartbeatType } from '@ezreeport/heartbeats/types';
 
@@ -86,8 +86,8 @@ export const elasticPing = async (): Promise<
 /**
  * Shorthand to search multiple queries with elastic
  *
- * @param params The search params
- * @param runAs The user to impersonate (see https://www.elastic.co/guide/en/elasticsearch/reference/7.17/run-as-privilege.html)
+ * @param params - The search params
+ * @param runAs - The user to impersonate (see https://www.elastic.co/guide/en/elasticsearch/reference/7.17/run-as-privilege.html)
  *
  * @returns The results of the search
  */

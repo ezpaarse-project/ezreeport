@@ -1,8 +1,8 @@
 import type { TaskBodyLayout } from '~/modules/tasks';
 
 import type { AnyFigureHelper } from '../figures';
+import type { LayoutHelper } from './templates';
 import {
-  type LayoutHelper,
   createLayoutHelper,
   createLayoutHelperFrom,
   layoutHelperToJSON,

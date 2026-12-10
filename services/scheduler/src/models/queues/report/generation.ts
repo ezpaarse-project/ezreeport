@@ -1,10 +1,8 @@
 import { randomUUID } from 'node:crypto';
 
 import type { GenerationType } from '@ezreeport/models/generations';
-import {
-  GenerationQueueData,
-  type GenerationQueueDataType,
-} from '@ezreeport/models/queues';
+import type { GenerationQueueDataType } from '@ezreeport/models/queues';
+import { GenerationQueueData } from '@ezreeport/models/queues';
 import { parseJSONMessage, sendJSONMessage } from '@ezreeport/rabbitmq';
 
 import type rabbitmq from '~/lib/rabbitmq';

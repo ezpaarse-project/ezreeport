@@ -45,9 +45,8 @@
     readonly?: boolean;
   }>();
 
-  const emit = defineEmits<{
-    (event: 'update:model-value', value: string): void;
-  }>();
+  const emit =
+    defineEmits<(event: 'update:model-value', value: string) => void>();
 
   const inputRef = useTemplateRef('input');
 

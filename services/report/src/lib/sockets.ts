@@ -11,7 +11,7 @@ const namespaces = new Map<string, SocketIoNamespace>();
 /**
  * Get a socket namespace by name
  *
- * @param name The namespace name
+ * @param name - The namespace name
  *
  * @returns The namespace if found
  */
@@ -21,8 +21,8 @@ export const getWSNamespace = (name: string): SocketIoNamespace | undefined =>
 /**
  * Register a new namespace
  *
- * @param io The socket.io server
- * @param name The namespace name
+ * @param io - The socket.io server
+ * @param name - The namespace name
  *
  * @returns The namespace
  */
@@ -35,7 +35,7 @@ const registerWSNamespace = (io: Server, name: string): SocketIoNamespace => {
 /**
  * Register the generations namespace
  *
- * @param io The socket.io server
+ * @param io - The socket.io server
  */
 function registerGenerationsNamespace(io: Server): void {
   registerWSNamespace(io, 'generations')
@@ -51,7 +51,7 @@ function registerGenerationsNamespace(io: Server): void {
 /**
  * Register all socket namespaces
  *
- * @param io The socket.io server
+ * @param io - The socket.io server
  */
 export function registerWSNamespaces(io: Server): void {
   const start = process.uptime();
@@ -68,7 +68,7 @@ export function registerWSNamespaces(io: Server): void {
 /**
  * Close the socket.io server
  *
- * @param io The socket.io server
+ * @param io - The socket.io server
  */
 export async function closeWS(io: Server | undefined): Promise<void> {
   try {

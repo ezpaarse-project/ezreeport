@@ -15,7 +15,7 @@ import FetchError from './errors';
 import { prepareEsQuery } from './filters';
 import { handleEsResponse } from './results';
 
-type ElasticFetchOptionsType = {
+interface ElasticFetchOptionsType {
   recurrence: RecurrenceType;
   period: ReportPeriodType;
   auth: {
@@ -25,7 +25,7 @@ type ElasticFetchOptionsType = {
   index: string;
   filters?: FilterType[];
   figures: FigureType[];
-};
+}
 
 // oxlint-disable-next-line id-length
 type FigureWithId = FigureType & { _: { id: number } };
@@ -59,7 +59,7 @@ function prepareRequestsOfFigures(
 /**
  * Fetch data from Elastic for the given figures
  *
- * @param options Options to fetch data
+ * @param options - Options to fetch data
  *
  * @returns The data
  */
@@ -79,7 +79,7 @@ export async function fetchElastic(
     .map((fig, index): FigureWithId => ({ ...fig, _: { id: index } }))
     .filter((fig) => fig.type !== 'md');
 
-  if (figures.length <= 0) {
+  if (figures.length === 0) {
     return;
   }
 

@@ -31,8 +31,8 @@ export type EventfulPromise<Data, Events extends EventMap> = Promise<Data> &
 /**
  * Attach a `EventEmitter` to a `Promise` returned by the `executor`
  *
- * @param executor Executor returning the promise. The `emitter` is passed to the executor as param.
- * @param emitter `EventEmitter` attached. By default it's a new instance.
+ * @param executor - Executor returning the promise. The `emitter` is passed to the executor as param.
+ * @param emitter - `EventEmitter` attached. By default it's a new instance.
  *
  * @returns The EventfulPromise
  */

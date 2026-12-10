@@ -1,10 +1,9 @@
 import type { Writable } from 'node:stream';
 
-import { RPCServer, type RPCServerRouter } from '@ezreeport/rpc/server';
-import {
-  type RPCStreamRouter,
-  RPCStreamServer,
-} from '@ezreeport/rpc/streams/server';
+import type { RPCServerRouter } from '@ezreeport/rpc/server';
+import type { RPCStreamRouter } from '@ezreeport/rpc/streams/server';
+import { RPCServer } from '@ezreeport/rpc/server';
+import { RPCStreamServer } from '@ezreeport/rpc/streams/server';
 
 import type rabbitmq from '~/lib/rabbitmq';
 import { appLogger } from '~/lib/logger';

@@ -1,12 +1,12 @@
 import { parseISO } from 'date-fns';
 
-import {
-  type ApiRequestOptions,
-  type ApiResponse,
-  type ApiResponsePaginated,
-  type SdkPaginated,
-  apiRequestOptionsToQuery,
+import type {
+  ApiRequestOptions,
+  ApiResponse,
+  ApiResponsePaginated,
+  SdkPaginated,
 } from '~/lib/api';
+import { apiRequestOptionsToQuery } from '~/lib/api';
 import { client } from '~/lib/fetch';
 import { transformCreatedUpdated } from '~/lib/transform';
 

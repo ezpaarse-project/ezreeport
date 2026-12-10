@@ -1,4 +1,5 @@
-import { Generation, type GenerationType } from '@ezreeport/models/generations';
+import type { GenerationType } from '@ezreeport/models/generations';
+import { Generation } from '@ezreeport/models/generations';
 
 import { appLogger } from '~/lib/logger';
 import prisma from '~/lib/prisma';
@@ -8,8 +9,8 @@ const logger = appLogger.child({ model: 'generations', scope: 'models' });
 /**
  * Upserts a new generation, throws if constraint is broken
  *
- * @param id The generation's id
- * @param data The generation's data
+ * @param id - The generation's id
+ * @param data - The generation's data
  *
  * @returns The created/updated generation
  */

@@ -1,12 +1,13 @@
-import { type Duration, add } from 'date-fns';
+import type { Duration } from 'date-fns';
+import { add } from 'date-fns';
 
 import type { TaskRecurrence } from '~/modules/tasks';
 
 /**
  * Calculate next run date for the task
  *
- * @param initial Initial date of the task
- * @param recurrence The task recurrence
+ * @param initial - Initial date of the task
+ * @param recurrence - The task recurrence
  *
  * @deprecated Please use the `recurrence` module
  * @see {@link getNextDateFromRecurrence}
@@ -45,7 +46,7 @@ export function calcNextDateFromRecurrence(
   return add(initial, duration);
 }
 
-export const RECURRENCES: Readonly<TaskRecurrence[]> = [
+export const RECURRENCES: readonly TaskRecurrence[] = [
   'DAILY',
   'WEEKLY',
   'MONTHLY',

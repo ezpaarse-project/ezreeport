@@ -23,7 +23,7 @@
     "start": "node --enable-source-maps dist/app.cjs"
   },
   "dependencies": {
-    "better-sqlite3": "^13.0.1",
+    "better-sqlite3": "^13.2.0",
     "pino": "catalog:"
   },
   "devDependencies": {
@@ -43,6 +43,6 @@
     "typescript": "catalog:dev"
   },
   "engines": {
-    "node": "^20 || ^22 || ^24"
+    "node": "^20 || ^22 || ^24 || ^26"
   }
 }

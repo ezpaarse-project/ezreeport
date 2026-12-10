@@ -73,16 +73,16 @@
 </template>
 
 <script setup lang="ts">
+  import type {
+    AggregationType,
+    FigureBaseAggregation,
+  } from '~sdk/helpers/aggregations';
   import {
     mdiImageSizeSelectSmall,
     mdiProgressQuestion,
     mdiTooltipQuestionOutline,
   } from '@mdi/js';
-  import {
-    type AggregationType,
-    type FigureBaseAggregation,
-    aggregationTypes,
-  } from '~sdk/helpers/aggregations';
+  import { aggregationTypes } from '~sdk/helpers/aggregations';
 
   const DEFAULT_AGG_SIZE = 10;
 

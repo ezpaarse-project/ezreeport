@@ -3,9 +3,9 @@ import type { ExtendedError, Socket } from 'socket.io';
 import type { NamespaceType } from '@ezreeport/models/namespaces';
 import { ensureArray } from '@ezreeport/models/lib/utils';
 
+import type { Access } from '~/models/access';
 import type { UserType } from '~/models/users/types';
 import {
-  type Access,
   getNamespacesOfAdmin,
   getNamespacesOfUser,
   getUserByToken,
@@ -50,7 +50,7 @@ function joinRoomsOfNamespaces(
   rooms: Set<string>,
   namespacesOfUser: NamespaceType[]
 ) {
-  if (rooms.size <= 0) {
+  if (rooms.size === 0) {
     socket.join(namespacesOfUser.map(({ id }) => id));
     return;
   }
@@ -85,7 +85,7 @@ async function joinRoomsOfUser(
 /**
  * Creates a middleware that restricts the socket to the namespaces owned by the user
  *
- * @param access The minimum required access
+ * @param access - The minimum required access
  *
  * @returns The middleware
  */

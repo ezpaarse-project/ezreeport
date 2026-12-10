@@ -28,15 +28,15 @@ declare module 'vue' {
 }
 
 export function registerComponents(app: App): void {
-  app.component('ezr-cron-list', EzrCronList);
-  app.component('ezr-health-status', EzrHealthStatus);
+  app.component('EzrCronList', EzrCronList);
+  app.component('EzrHealthStatus', EzrHealthStatus);
   /** @deprecated use `EzrGenerationTable` */
-  app.component('ezr-queue-list', EzrGenerationTable);
-  app.component('ezr-generation-table', EzrGenerationTable);
-  app.component('ezr-task-activity-table', EzrTaskActivityTable);
-  app.component('ezr-task-cards', EzrTaskCards);
-  app.component('ezr-task-preset-table', EzrTaskPresetTable);
-  app.component('ezr-task-table', EzrTaskTable);
-  app.component('ezr-template-table', EzrTemplateTable);
-  app.component('ezr-template-tag-table', EzrTemplateTagTable);
+  app.component('EzrQueueList', EzrGenerationTable);
+  app.component('EzrGenerationTable', EzrGenerationTable);
+  app.component('EzrTaskActivityTable', EzrTaskActivityTable);
+  app.component('EzrTaskCards', EzrTaskCards);
+  app.component('EzrTaskPresetTable', EzrTaskPresetTable);
+  app.component('EzrTaskTable', EzrTaskTable);
+  app.component('EzrTemplateTable', EzrTemplateTable);
+  app.component('EzrTemplateTagTable', EzrTemplateTagTable);
 }

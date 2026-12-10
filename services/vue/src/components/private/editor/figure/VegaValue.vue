@@ -39,10 +39,10 @@
   }>();
 
   // Components events
-  const emit = defineEmits<{
+  const emit = defineEmits<
     /** Updated layer */
-    (event: 'update:modelValue', value: VegaLayer): void;
-  }>();
+    (event: 'update:modelValue', value: VegaLayer) => void
+  >();
 
   /** Layer's aggregation */
   const aggregation = computed({

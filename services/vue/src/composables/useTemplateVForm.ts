@@ -1,9 +1,9 @@
 import type { VForm } from 'vuetify/components';
 import { onMounted } from 'vue';
 
-type UseVFormOptions = {
+interface UseVFormOptions {
   immediate: boolean;
-};
+}
 
 export default function useTemplateVForm(key: string, opts?: UseVFormOptions) {
   const { immediate = false } = opts ?? {};

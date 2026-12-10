@@ -125,6 +125,7 @@
 
 <script setup lang="ts">
   import type { Namespace } from '~sdk/namespaces';
+  import type { InputTask, Task } from '~sdk/tasks';
   import {
     mdiEmail,
     mdiFolder,
@@ -135,12 +136,7 @@
     mdiTools,
   } from '@mdi/js';
   import { getCurrentNamespaces } from '~sdk/auth';
-  import {
-    type InputTask,
-    type Task,
-    createTask,
-    upsertTask,
-  } from '~sdk/tasks';
+  import { createTask, upsertTask } from '~sdk/tasks';
 
   import { isEmail } from '~/utils/validate';
 

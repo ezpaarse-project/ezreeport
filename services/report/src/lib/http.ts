@@ -1,10 +1,8 @@
+import type { FastifyInstance, FastifyPluginAsync } from 'fastify';
 import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
 import rateLimit from '@fastify/rate-limit';
-import createFastify, {
-  type FastifyInstance,
-  type FastifyPluginAsync,
-} from 'fastify';
+import createFastify from 'fastify';
 import fastifyIO from 'fastify-socket.io';
 
 import config from '~/lib/config';

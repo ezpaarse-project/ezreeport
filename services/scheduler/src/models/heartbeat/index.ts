@@ -1,9 +1,6 @@
+import type { HeartbeatSender } from '@ezreeport/heartbeats';
 import type { HeartbeatService } from '@ezreeport/heartbeats/types';
-import {
-  type HeartbeatSender,
-  mandatoryService,
-  setupHeartbeat,
-} from '@ezreeport/heartbeats';
+import { mandatoryService, setupHeartbeat } from '@ezreeport/heartbeats';
 
 import type rabbitmq from '~/lib/rabbitmq';
 import config from '~/lib/config';

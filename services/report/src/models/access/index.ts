@@ -1,13 +1,16 @@
 import { randomBytes } from 'node:crypto';
 
-import { Access, type Prisma } from '@ezreeport/database/types';
+import type { Prisma } from '@ezreeport/database/types';
+import { Access } from '@ezreeport/database/types';
 import { ensureSchema } from '@ezreeport/models/lib/zod';
 
 import { appLogger } from '~/lib/logger';
 import prisma from '~/lib/prisma';
 
-import { Namespace, type NamespaceType } from '../namespaces/types';
-import { User, type UserType } from '../users/types';
+import type { NamespaceType } from '../namespaces/types';
+import type { UserType } from '../users/types';
+import { Namespace } from '../namespaces/types';
+import { User } from '../users/types';
 
 const logger = appLogger.child({ scope: 'perms' });
 
@@ -20,8 +23,8 @@ const accessValues: Record<Access, number> = {
 /**
  * Compare two access levels
  *
- * @param accessA First access level
- * @param accessB Second access level
+ * @param accessA - First access level
+ * @param accessB - Second access level
  *
  * @returns `-1` if a < b, `0` if a === b, `1` if a > b
  */
@@ -45,8 +48,8 @@ const adminPerRoute = new Map<string, boolean>();
 /**
  * Register route with given access level
  *
- * @param route Route name
- * @param access Access level
+ * @param route - Route name
+ * @param access - Access level
  */
 export function registerRouteWithAccess(route: string, access: Access): void {
   logger.debug({
@@ -60,8 +63,8 @@ export function registerRouteWithAccess(route: string, access: Access): void {
 /**
  * Register route with given admin state
  *
- * @param route Route name
- * @param isAdminRequired Is admin required
+ * @param route - Route name
+ * @param isAdminRequired - Is admin required
  */
 export function registerRoute(route: string, isAdminRequired: boolean): void {
   logger.debug({
@@ -94,7 +97,7 @@ export function generateToken(): Promise<string> {
 /**
  * Get user by token
  *
- * @param token The auth token
+ * @param token - The auth token
  *
  * @returns The user
  */
@@ -106,8 +109,8 @@ export async function getUserByToken(token: string): Promise<UserType | null> {
 /**
  * Get namespaces of user
  *
- * @param username The username
- * @param access The minimum required access
+ * @param username - The username
+ * @param access - The minimum required access
  *
  * @returns The namespaces
  */
@@ -177,7 +180,7 @@ export async function getNamespacesOfAdmin(): Promise<NamespaceType[]> {
 /**
  * Get allowed routes of a user using registered routes
  *
- * @param username The username
+ * @param username - The username
  *
  * @returns Routes & if user is allowed
  */
@@ -199,7 +202,7 @@ export async function getRoutesOfUser(
 /**
  * Get allowed routes of a user using registered routes, grouped by namespace
  *
- * @param username The username
+ * @param username - The username
  *
  * @returns Routes & if user is allowed
  */

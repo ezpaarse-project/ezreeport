@@ -6,6 +6,7 @@ import vue from 'unplugin-vue/rolldown';
 
 const isReleaseMode = process.env.NODE_ENV === 'production';
 
+// oxlint-disable-next-line import/no-default-export
 export default defineConfig({
   alias: {
     '~': 'src/',
@@ -23,7 +24,7 @@ export default defineConfig({
   },
   dts: {
     sourcemap: !isReleaseMode,
-    vue: true,
+    tsc: { vue: true },
   },
   entry: {
     components: 'src/components.ts',

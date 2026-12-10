@@ -142,6 +142,7 @@
 
 <script setup lang="ts">
   import type { VDataTable } from 'vuetify/components';
+  import type { Generation, GenerationStatus } from '~sdk/generations';
   import {
     mdiBugOutline,
     mdiClockOutline,
@@ -151,8 +152,6 @@
     mdiRestart,
   } from '@mdi/js';
   import {
-    type Generation,
-    type GenerationStatus,
     getAllGenerations,
     getGeneration,
     restartGeneration,

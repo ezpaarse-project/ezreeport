@@ -8,8 +8,8 @@ import amqp from 'amqplib';
 /**
  * Attempts to connect to RabbitMQ, reconnecting on failure
  *
- * @param connectOpts Options to connect to rabbitmq
- * @param logger Logger
+ * @param connectOpts - Options to connect to rabbitmq
+ * @param logger - Logger
  *
  * @returns RabbitMQ connection
  */
@@ -82,20 +82,20 @@ export function setupRabbitMQ(
   return init();
 }
 
-export type JSONMessageTransportQueue = {
+export interface JSONMessageTransportQueue {
   /** Queue to use to send message */
   queue: {
     name: string;
   };
-};
+}
 
-export type JSONMessageTransportExchange = {
+export interface JSONMessageTransportExchange {
   /** Exchange to use to send message */
   exchange: {
     name: string;
     routingKey: string;
   };
-};
+}
 
 export type JSONMessageTransport<
   TransportType extends
@@ -109,9 +109,9 @@ export type JSONMessageTransport<
 /**
  * Shorthand to send data as JSON to a queue or exchange
  *
- * @param transport Transport options
- * @param content The data
- * @param options The options
+ * @param transport - Transport options
+ * @param content - The data
+ * @param options - The options
  *
  * @returns Information about data
  */
@@ -145,8 +145,8 @@ export function sendJSONMessage<DataType>(
 /**
  * Shorthand to parse JSON data from a message
  *
- * @param msg The message
- * @param schema The schema
+ * @param msg - The message
+ * @param schema - The schema
  *
  * @returns The parsed data
  */

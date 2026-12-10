@@ -1,6 +1,7 @@
 import type { TemplateBodyFigure } from '~/modules/templates';
 
-import { type FigureHelperWithData, createFigureHelperWithData } from './base';
+import type { FigureHelperWithData } from './base';
+import { createFigureHelperWithData } from './base';
 
 export interface MdFigure extends FigureHelperWithData {
   readonly type: 'md';

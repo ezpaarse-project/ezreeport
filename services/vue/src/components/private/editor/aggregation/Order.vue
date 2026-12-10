@@ -33,10 +33,10 @@
   }>();
 
   // Components events
-  const emit = defineEmits<{
+  const emit = defineEmits<
     /** Updated figure */
-    (event: 'update:modelValue', value: FigureOrder): void;
-  }>();
+    (event: 'update:modelValue', value: FigureOrder) => void
+  >();
 
   // Util composables
   const { t } = useI18n();

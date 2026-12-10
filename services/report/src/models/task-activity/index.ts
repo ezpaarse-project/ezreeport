@@ -6,13 +6,13 @@ import prisma from '~/lib/prisma';
 import type { PaginationType } from '~/models/pagination/types';
 import { buildPaginatedRequest } from '~/models/pagination';
 
-import {
-  type InputTaskActivityType,
-  TaskActivity,
-  type TaskActivityIncludeFieldsType,
-  type TaskActivityQueryFiltersType,
-  type TaskActivityType,
+import type {
+  InputTaskActivityType,
+  TaskActivityIncludeFieldsType,
+  TaskActivityQueryFiltersType,
+  TaskActivityType,
 } from './types';
+import { TaskActivity } from './types';
 
 function applyFilters(
   filters: TaskActivityQueryFiltersType
@@ -71,9 +71,9 @@ function applyIncludes(
 /**
  * Get all task activity
  *
- * @param filters Filters options
- * @param include Fields to include
- * @param pagination Pagination options
+ * @param filters - Filters options
+ * @param include - Fields to include
+ * @param pagination - Pagination options
  *
  * @returns All activity following pagination
  */
@@ -115,7 +115,7 @@ export async function getAllActivity(
 /**
  * Create a new activity, throws if constraint is broken
  *
- * @param data The activity's data
+ * @param data - The activity's data
  *
  * @returns The created activity
  */
@@ -138,7 +138,7 @@ export async function createActivity(
 /**
  * Get count of task activity
  *
- * @param filters Filters options
+ * @param filters - Filters options
  *
  * @returns Count of activity
  */

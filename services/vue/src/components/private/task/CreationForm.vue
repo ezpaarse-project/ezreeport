@@ -210,6 +210,7 @@
 
 <script setup lang="ts">
   import type { Namespace } from '~sdk/namespaces';
+  import type { AdditionalDataForPreset, TaskPreset } from '~sdk/task-presets';
   import type { Task } from '~sdk/tasks';
   import {
     mdiEmailPlus,
@@ -222,12 +223,7 @@
     mdiTools,
   } from '@mdi/js';
   import { getCurrentNamespaces } from '~sdk/auth';
-  import {
-    type AdditionalDataForPreset,
-    type TaskPreset,
-    createTaskFromPreset,
-    getAllTaskPresets,
-  } from '~sdk/task-presets';
+  import { createTaskFromPreset, getAllTaskPresets } from '~sdk/task-presets';
 
   import { isEmail } from '~/utils/validate';
 

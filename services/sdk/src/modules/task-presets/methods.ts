@@ -1,11 +1,11 @@
-import {
-  type ApiDeletedResponse,
-  type ApiRequestOptions,
-  type ApiResponse,
-  type ApiResponsePaginated,
-  type SdkPaginated,
-  apiRequestOptionsToQuery,
+import type {
+  ApiDeletedResponse,
+  ApiRequestOptions,
+  ApiResponse,
+  ApiResponsePaginated,
+  SdkPaginated,
 } from '~/lib/api';
+import { apiRequestOptionsToQuery } from '~/lib/api';
 import { client } from '~/lib/fetch';
 import { transformCreatedUpdated } from '~/lib/transform';
 
@@ -52,7 +52,7 @@ assignPermission(getAllTaskPresets, 'GET /task-presets', true);
 /**
  * Get tasks preset info
  *
- * @param presetOrId Preset or Preset's id
+ * @param presetOrId - Preset or Preset's id
  *
  * @returns Preset info
  */
@@ -74,7 +74,7 @@ assignPermission(getTaskPreset, 'GET /task-presets/:id', true);
 /**
  * Create a new tasks preset
  *
- * @param preset Preset's data
+ * @param preset - Preset's data
  * @param namespaces
  *
  * @returns Created preset's info
@@ -97,7 +97,7 @@ assignPermission(createTaskPreset, 'POST /task-presets');
 /**
  * Update or create a tasks preset
  *
- * @param preset Preset's data **with id**
+ * @param preset - Preset's data **with id**
  *
  * @returns Updated/Created Preset's info
  */
@@ -120,7 +120,7 @@ assignPermission(upsertTaskPreset, 'PUT /task-presets/:id');
 /**
  * Delete a tasks preset
  *
- * @param presetOrId Preset or Preset's id
+ * @param presetOrId - Preset or Preset's id
  *
  * @returns Whether the preset was deleted
  */
@@ -146,8 +146,8 @@ assignPermission(deleteTaskPreset, 'DELETE /task-presets/:id');
 /**
  * Create a task from a preset
  *
- * @param presetOrId Preset or Preset's id
- * @param additionalData Additional data for the task
+ * @param presetOrId - Preset or Preset's id
+ * @param additionalData - Additional data for the task
  *
  * @returns Created task's info
  */

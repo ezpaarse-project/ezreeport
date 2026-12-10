@@ -240,7 +240,9 @@
 </template>
 
 <script setup lang="ts">
+  import type { TaskHelper } from '~sdk/helpers/tasks';
   import type { AdditionalDataForPreset, TaskPreset } from '~sdk/task-presets';
+  import type { InputTask, Task } from '~sdk/tasks';
   import type { TemplateTag } from '~sdk/template-tags';
   import {
     mdiCog,
@@ -258,7 +260,6 @@
   import { hasPermission, refreshPermissions } from '~sdk/helpers/permissions';
   import {
     RECURRENCES,
-    type TaskHelper,
     changeTaskEnableState,
     createTaskBodyHelper,
     createTaskHelper,
@@ -267,8 +268,6 @@
     taskHelperToJSON,
   } from '~sdk/helpers/tasks';
   import {
-    type InputTask,
-    type Task,
     createTask,
     deleteTask,
     getAllTasks,
@@ -390,7 +389,7 @@
   }
 
   /** Type to hold data from others forms */
-  type AdvancedFormCurrent = {
+  interface AdvancedFormCurrent {
     create?: {
       data: AdditionalDataForPreset;
       preset?: TaskPreset;
@@ -399,7 +398,7 @@
       data: InputTask;
       raw: Task;
     };
-  };
+  }
 
   function openAdvancedForm(current?: AdvancedFormCurrent): void {
     try {

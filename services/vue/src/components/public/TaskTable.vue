@@ -320,8 +320,10 @@
 
 <script setup lang="ts">
   import type { VDataTable } from 'vuetify/components';
+  import type { TaskHelper } from '~sdk/helpers/tasks';
   import type { Namespace } from '~sdk/namespaces';
   import type { AdditionalDataForPreset, TaskPreset } from '~sdk/task-presets';
+  import type { InputTask, Task } from '~sdk/tasks';
   import {
     mdiCalendarEnd,
     mdiCalendarStart,
@@ -342,7 +344,6 @@
   import { getCurrentNamespaces } from '~sdk/auth';
   import { generateAndListenReportOfTask } from '~sdk/helpers/generations';
   import {
-    type TaskHelper,
     changeTaskEnableState,
     createTaskBodyHelper,
     createTaskHelper,
@@ -350,8 +351,6 @@
     taskHelperToJSON,
   } from '~sdk/helpers/tasks';
   import {
-    type InputTask,
-    type Task,
     createTask,
     deleteTask,
     getAllTasks,
@@ -541,7 +540,7 @@
   }
 
   /** Type to hold data from others forms */
-  type AdvancedFormCurrent = {
+  interface AdvancedFormCurrent {
     create?: {
       data: AdditionalDataForPreset;
       preset?: TaskPreset;
@@ -550,7 +549,7 @@
       data: InputTask;
       raw: Task;
     };
-  };
+  }
 
   function openAdvancedForm(current?: AdvancedFormCurrent): void {
     try {

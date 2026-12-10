@@ -9,13 +9,13 @@ import type { PaginationType } from '~/models/pagination/types';
 import { replaceMemberships } from '~/models/memberships';
 import { buildPaginatedRequest } from '~/models/pagination';
 
-import {
-  type BulkNamespaceType,
-  type InputNamespaceType,
-  Namespace,
-  type NamespaceQueryFiltersType,
-  type NamespaceType,
+import type {
+  BulkNamespaceType,
+  InputNamespaceType,
+  NamespaceQueryFiltersType,
+  NamespaceType,
 } from './types';
+import { Namespace } from './types';
 
 const logger = appLogger.child({ model: 'namespaces', scope: 'models' });
 
@@ -37,8 +37,8 @@ function applyFilters(
 /**
  * Get all namespaces
  *
- * @param filters Filters options
- * @param pagination Pagination options
+ * @param filters - Filters options
+ * @param pagination - Pagination options
  *
  * @returns All namespaces following pagination
  */
@@ -74,7 +74,7 @@ export async function getAllNamespaces(
 /**
  * Get one namespace
  *
- * @param id The namespace's id
+ * @param id - The namespace's id
  *
  * @returns The found namespace, or `null` if not found
  */
@@ -87,7 +87,7 @@ export async function getNamespace(id: string): Promise<NamespaceType | null> {
 /**
  * Create a new namespace, throws if constraint is broken
  *
- * @param data The namespace's data
+ * @param data - The namespace's data
  *
  * @returns The created namespace
  */
@@ -108,8 +108,8 @@ export async function createNamespace(
 /**
  * Edit a namespace, throws if namespace doesn't exists or if constraint is broken
  *
- * @param id Namespace's id
- * @param data The namespace's data
+ * @param id - Namespace's id
+ * @param data - The namespace's data
  *
  * @returns The edited namespace
  */
@@ -136,7 +136,7 @@ export async function editNamespace(
 /**
  * Delete a namespace, throws if namespace doesn't exists
  *
- * @param id Namespace's id
+ * @param id - Namespace's id
  *
  * @returns The deleted namespace
  */
@@ -155,7 +155,7 @@ export async function deleteNamespace(id: string): Promise<NamespaceType> {
 /**
  * Get count of namespaces
  *
- * @param filters Filters options
+ * @param filters - Filters options
  *
  * @returns Count of namespaces
  */
@@ -180,7 +180,7 @@ export async function countNamespaces(
 /**
  * Get if namespace exists
  *
- * @param id The namespace's id
+ * @param id - The namespace's id
  *
  * @returns True if namespace exists
  */
@@ -196,7 +196,7 @@ export async function doesNamespaceExist(id: string): Promise<boolean> {
 /**
  * Replace many namespaces
  *
- * @param data The namespaces with or without members
+ * @param data - The namespaces with or without members
  *
  * @returns Summary of operations
  */

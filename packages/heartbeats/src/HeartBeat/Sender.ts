@@ -4,7 +4,8 @@ import { setTimeout as sleep } from 'node:timers/promises';
 
 import type { Logger } from 'pino';
 
-import { type rabbitmq, sendJSONMessage } from '@ezreeport/rabbitmq';
+import type { rabbitmq } from '@ezreeport/rabbitmq';
+import { sendJSONMessage } from '@ezreeport/rabbitmq';
 
 import type {
   FileSystemUsageType,
@@ -120,7 +121,7 @@ export class HeartbeatSender extends HeartbeatManager {
   /**
    * Helper to send a heartbeat
    *
-   * @param data The content of the heartbeat
+   * @param data - The content of the heartbeat
    */
   private async sendHeartbeat(data: HeartbeatType): Promise<void> {
     try {
@@ -143,7 +144,7 @@ export class HeartbeatSender extends HeartbeatManager {
   /**
    * Send main (self) heartbeat
    *
-   * @param next Amount of milliseconds until next heartbeat
+   * @param next - Amount of milliseconds until next heartbeat
    */
   public async sendMainHeartbeat(next: number): Promise<void> {
     const filesystems = await this.getFilesystemStatus();
@@ -180,9 +181,9 @@ export class HeartbeatSender extends HeartbeatManager {
   /**
    * Send a heartbeat for a connected service
    *
-   * @param key The key of the service
-   * @param ping How to ping service
-   * @param frequency Amount of milliseconds until next heartbeat
+   * @param key - The key of the service
+   * @param ping - How to ping service
+   * @param frequency - Amount of milliseconds until next heartbeat
    */
   private async sendConnectedHeartbeat(
     key: string,
@@ -232,8 +233,8 @@ export class HeartbeatSender extends HeartbeatManager {
   /**
    * Schedule next main heartbeat using dynamic frequency
    *
-   * @param key The key of the service
-   * @param ping How to ping service
+   * @param key - The key of the service
+   * @param ping - How to ping service
    */
   private scheduleConnectedHeartbeat(
     key: string,

@@ -6,11 +6,8 @@ import prisma from '~/lib/prisma';
 import type { PaginationType } from '~/models/pagination/types';
 import { buildPaginatedRequest } from '~/models/pagination';
 
-import {
-  Generation,
-  type GenerationIncludeFieldsType,
-  type GenerationType,
-} from './types';
+import type { GenerationIncludeFieldsType, GenerationType } from './types';
+import { Generation } from './types';
 
 function applyIncludes(
   fields: GenerationIncludeFieldsType[]
@@ -40,8 +37,8 @@ function applyIncludes(
 /**
  * Get all generations
  *
- * @param include Fields to include
- * @param pagination Pagination options
+ * @param include - Fields to include
+ * @param pagination - Pagination options
  *
  * @returns All generations following pagination
  */
@@ -77,8 +74,8 @@ export async function getAllGenerations(
 /**
  * Get one generation
  *
- * @param id The generation's id
- * @param include Fields to include
+ * @param id - The generation's id
+ * @param include - Fields to include
  *
  * @returns The found generation, or `null` if not found
  */
@@ -101,7 +98,7 @@ export async function getGeneration(
 /**
  * Get count of generation
  *
- * @param filters Filters options
+ * @param filters - Filters options
  *
  * @returns Count of generation
  */
@@ -119,7 +116,7 @@ export async function countGenerations(): Promise<number> {
 /**
  * Get if generation exists
  *
- * @param id The generation's id
+ * @param id - The generation's id
  *
  * @returns True if generation exists
  */

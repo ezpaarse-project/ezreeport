@@ -89,6 +89,7 @@
 
 <script setup lang="ts">
   import type { Day, Month } from 'date-fns';
+  import type { Recurrence, RecurrenceOffset } from '~sdk/recurrence';
   import type { TaskRecurrenceOffset } from '~sdk/tasks';
   import { mdiCalendarArrowRight, mdiCalendarStart } from '@mdi/js';
   import {
@@ -96,11 +97,7 @@
     monthsInQuarter,
     monthsInYear,
   } from 'date-fns/constants';
-  import {
-    type Recurrence,
-    type RecurrenceOffset,
-    getNextDateFromRecurrence,
-  } from '~sdk/recurrence';
+  import { getNextDateFromRecurrence } from '~sdk/recurrence';
 
   const today = new Date();
   // Date-fns is missing the "semester" granularity

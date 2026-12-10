@@ -1,4 +1,5 @@
-import { type Preview, setup } from '@storybook/vue3-vite';
+import type { Preview } from '@storybook/vue3-vite';
+import { setup } from '@storybook/vue3-vite';
 import { useI18n } from 'vue-i18n';
 import { useTheme } from 'vuetify';
 import { VApp, VMain } from 'vuetify/components';

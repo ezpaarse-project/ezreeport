@@ -140,6 +140,7 @@
 
 <script setup lang="ts">
   import type { VDataTable } from 'vuetify/components';
+  import type { InputTemplateTag, TemplateTag } from '~sdk/template-tags';
   import {
     mdiCog,
     mdiDelete,
@@ -150,8 +151,6 @@
     mdiTagOutline,
   } from '@mdi/js';
   import {
-    type InputTemplateTag,
-    type TemplateTag,
     createTemplateTag,
     deleteTemplateTag,
     getAllTemplateTags,

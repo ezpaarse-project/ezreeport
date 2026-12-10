@@ -41,14 +41,15 @@
 </template>
 
 <script setup lang="ts">
+  import type { TemplateFilter } from '~sdk/helpers/filters';
   import { mdiFilterMenu, mdiImport } from '@mdi/js';
-  import { type TemplateFilter, isRawFilter } from '~sdk/helpers/filters';
+  import { isRawFilter } from '~sdk/helpers/filters';
 
   // Components events
-  defineEmits<{
+  defineEmits<
     /** Imported filters */
-    (event: 'update:modelValue', value: TemplateFilter[]): void;
-  }>();
+    (event: 'update:modelValue', value: TemplateFilter[]) => void
+  >();
 
   // Utils composables
   const { t } = useI18n();

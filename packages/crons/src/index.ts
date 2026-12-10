@@ -3,7 +3,10 @@ import { CronJob } from 'cron';
 
 import type { CronType, Executor } from './types';
 
-type TimersMapValue = { timer: string; executor: Executor };
+interface TimersMapValue {
+  timer: string;
+  executor: Executor;
+}
 
 const formatCron = <Timers extends string>(
   name: Timers,

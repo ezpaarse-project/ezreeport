@@ -1,13 +1,15 @@
 import type { App } from 'vue';
 
+import type { LocalesOptions } from './locale';
+import type { ErrorHandler } from './utils/errors';
 import { registerComponents } from './components';
-import { type LocalesOptions, registerLocales } from './locale';
-import { type ErrorHandler, setErrorHandler } from './utils/errors';
+import { registerLocales } from './locale';
+import { setErrorHandler } from './utils/errors';
 
-type Options = {
+interface Options {
   locale?: LocalesOptions;
   errorHandler?: ErrorHandler;
-};
+}
 
 const vuePlugin = {
   install: (app: App, options: Options): void => {

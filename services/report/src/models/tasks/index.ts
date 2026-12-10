@@ -1,4 +1,5 @@
-import { Prisma, type Recurrence } from '@ezreeport/database/types';
+import type { Recurrence } from '@ezreeport/database/types';
+import { Prisma } from '@ezreeport/database/types';
 import { ensureArray } from '@ezreeport/models/lib/utils';
 import { ensureSchema } from '@ezreeport/models/lib/zod';
 
@@ -10,13 +11,13 @@ import type { PaginationType } from '~/models/pagination/types';
 import { buildPaginatedRequest } from '~/models/pagination';
 import { Template } from '~/models/templates/types';
 
-import {
-  type InputTaskType,
-  Task,
-  type TaskIncludeFieldsType,
-  type TaskQueryFiltersType,
-  type TaskType,
+import type {
+  InputTaskType,
+  TaskIncludeFieldsType,
+  TaskQueryFiltersType,
+  TaskType,
 } from './types';
+import { Task } from './types';
 
 const logger = appLogger.child({ model: 'tasks', scope: 'models' });
 
@@ -45,7 +46,7 @@ function applyFilters(filters: TaskQueryFiltersType): Prisma.TaskWhereInput {
   if (filters.targets) {
     where.targets = {
       hasEvery: filters.targets.length > 0 ? filters.targets : undefined,
-      isEmpty: filters.targets.length <= 0 ? true : undefined,
+      isEmpty: filters.targets.length === 0 ? true : undefined,
     };
   }
 
@@ -103,9 +104,9 @@ function applyIncludes(fields: TaskIncludeFieldsType[]): Prisma.TaskInclude {
 /**
  * Get all tasks
  *
- * @param filters Filters options
- * @param include Fields to include
- * @param pagination Pagination options
+ * @param filters - Filters options
+ * @param include - Fields to include
+ * @param pagination - Pagination options
  *
  * @returns All tasks following pagination
  */
@@ -150,8 +151,8 @@ export async function getAllTasks(
 /**
  * Get one task
  *
- * @param id The task's id
- * @param include Fields to include
+ * @param id - The task's id
+ * @param include - Fields to include
  *
  * @returns The found task, or `null` if not found
  */
@@ -174,7 +175,7 @@ export async function getTask(
 /**
  * Create a new task, throws if constraint is broken
  *
- * @param data The task's data
+ * @param data - The task's data
  *
  * @returns The created task
  */
@@ -206,8 +207,8 @@ export async function createTask(
 /**
  * Edit a task, throws if task doesn't exists or if constraint is broken
  *
- * @param id Task's id
- * @param data The task's data
+ * @param id - Task's id
+ * @param data - The task's data
  *
  * @returns The edited task
  */
@@ -240,7 +241,7 @@ export async function editTask(
 /**
  * Delete a task, throws if task doesn't exists
  *
- * @param id Task's id
+ * @param id - Task's id
  *
  * @returns The deleted task
  */
@@ -259,7 +260,7 @@ export async function deleteTask(id: string): Promise<TaskType> {
 /**
  * Get count of tasks
  *
- * @param filters Filters options
+ * @param filters - Filters options
  *
  * @returns Count of tasks
  */
@@ -284,7 +285,7 @@ export async function countTasks(
 /**
  * Get if task exists
  *
- * @param id The task's id
+ * @param id - The task's id
  *
  * @returns True if task exists
  */
@@ -300,10 +301,10 @@ export async function doesTaskExist(id: string): Promise<boolean> {
 /**
  * Get if a task with given data already exists
  *
- * @param namespaceId Namespace's id
- * @param recurrence Task's recurrence
- * @param templateId Template's id
- * @param index Task's index
+ * @param namespaceId - Namespace's id
+ * @param recurrence - Task's recurrence
+ * @param templateId - Template's id
+ * @param index - Task's index
  *
  * @returns True if task exists
  */
@@ -332,7 +333,7 @@ export async function doesSimilarTaskExist(
 /**
  * Unlinks a task from its template.
  *
- * @param id The ID of the task to unlink.
+ * @param id - The ID of the task to unlink.
  *
  * @returns A promise that resolves to the updated task.
  */

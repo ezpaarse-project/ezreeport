@@ -8,8 +8,8 @@ import localeFR from '~/lib/vega/locales/fr-FR.json' with { type: 'json' };
 
 import type { FetchResultItem } from '~/models/fetch/results';
 
+import type { VegaParams } from './layers';
 import {
-  type VegaParams,
   createArcSpec,
   createBarSpec,
   createLineSpec,
@@ -21,9 +21,9 @@ const { fontFamily } = config.report;
 /**
  * Helper to create Vega-lite spec
  *
- * @param type Type of graph
- * @param data The data
- * @param params Graph options
+ * @param type - Type of graph
+ * @param data - The data
+ * @param params - Graph options
  *
  * @returns The spec
  */

@@ -1,4 +1,5 @@
-import { type Interval, differenceInMilliseconds } from '@ezreeport/dates';
+import type { Interval } from '@ezreeport/dates';
+import { differenceInMilliseconds } from '@ezreeport/dates';
 
 type BulkResultType = 'created' | 'updated' | 'deleted';
 
@@ -19,8 +20,8 @@ export enum FormatIntervalTarget {
 /**
  * Format interval to human readable
  *
- * @param param0 The interval
- * @param target The target (default: FormatIntervalTarget.Seconds)
+ * @param param0 - The interval
+ * @param target - The target (default: FormatIntervalTarget.Seconds)
  *
  * @returns The formatted interval
  */
@@ -32,8 +33,8 @@ export const formatInterval = (
 /**
  * Convert string to Base64
  *
- * @param str Base string to convert
- * @param encoding Specific encoding
+ * @param str - Base string to convert
+ * @param encoding - Specific encoding
  *
  * @returns Base64
  */
@@ -45,8 +46,8 @@ export const stringToB64 = (
 /**
  * Convert Base46 to string
  *
- * @param b64 Base base64 to convert
- * @param encoding Specific encoding
+ * @param b64 - Base base64 to convert
+ * @param encoding - Specific encoding
  *
  * @returns String
  */
@@ -58,7 +59,7 @@ export const b64ToString = (
 /**
  * Ensure value is an array
  *
- * @param value Value to ensure
+ * @param value - Value to ensure
  *
  * @returns Copy of value if an array, else an array containing the value
  */
@@ -75,15 +76,15 @@ export function ensureInt(value: string | number | boolean): number {
   return value;
 }
 
-type ParsedBulkResult<Type> = {
+interface ParsedBulkResult<Type> {
   type: Exclude<BulkResultType, 'none'>;
   data: Type;
-};
+}
 
 /**
  * Parse promised bulk operation results into usable arrays
  *
- * @param itemsSettled Promised bulk operations
+ * @param itemsSettled - Promised bulk operations
  *
  * @returns Bulk results
  */

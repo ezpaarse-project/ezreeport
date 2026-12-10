@@ -175,6 +175,7 @@
 </template>
 
 <script setup lang="ts">
+  import type { ReportError, ReportResult } from '~sdk/reports';
   import type { Task } from '~sdk/tasks';
   import {
     mdiCalendarRange,
@@ -194,11 +195,7 @@
   } from 'date-fns';
   import { generateAndListenReportOfTask } from '~sdk/helpers/generations';
   import { getPeriodFromRecurrence } from '~sdk/recurrence';
-  import {
-    type ReportError,
-    type ReportResult,
-    getFileAsBlob,
-  } from '~sdk/reports';
+  import { getFileAsBlob } from '~sdk/reports';
 
   import { downloadBlob } from '~/lib/files';
 

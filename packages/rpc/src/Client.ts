@@ -3,31 +3,27 @@ import EventEmitter from 'node:events';
 
 import type { Logger } from 'pino';
 
-import {
-  type JSONMessageTransport,
-  type JSONMessageTransportExchange,
-  type JSONMessageTransportQueue,
-  parseJSONMessage,
-  type rabbitmq,
-  sendJSONMessage,
+import type {
+  JSONMessageTransport,
+  JSONMessageTransportExchange,
+  JSONMessageTransportQueue,
+  rabbitmq,
 } from '@ezreeport/rabbitmq';
+import { parseJSONMessage, sendJSONMessage } from '@ezreeport/rabbitmq';
 
+import type { RPCRequestType, RPCResponseType } from './types';
 import { setIdleTimeout } from './timeout';
-import {
-  type RPCRequestType,
-  RPCResponse,
-  type RPCResponseType,
-} from './types';
+import { RPCResponse } from './types';
 
 type OnMessageFnc<ResponseType extends RPCResponseType> = (
   msg: rabbitmq.ConsumeMessage,
   data: ResponseType
 ) => Promise<void> | void;
 
-type ResponseQueue = {
+interface ResponseQueue {
   correlationId: string;
   replyTo: string;
-};
+}
 
 type RPCClientTransport = JSONMessageTransport<
   JSONMessageTransportQueue & JSONMessageTransportExchange

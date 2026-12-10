@@ -55,10 +55,10 @@
   }>();
 
   // Components events
-  const emit = defineEmits<{
+  const emit = defineEmits<
     /** Updated layer */
-    (event: 'update:modelValue', value: VegaLayer | undefined): void;
-  }>();
+    (event: 'update:modelValue', value: VegaLayer | undefined) => void
+  >();
 
   // Utils composables
   const { t, te } = useI18n();

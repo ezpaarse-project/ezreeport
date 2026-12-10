@@ -136,7 +136,7 @@ const router: FastifyPluginAsyncZod = async (fastify) => {
     // oxlint-disable-next-line require-await
     handler: async (request, reply) => {
       const missing = heartbeats.getMissingMandatoryServices();
-      if (missing.length <= 0) {
+      if (missing.length === 0) {
         reply.status(StatusCodes.NO_CONTENT);
         return;
       }

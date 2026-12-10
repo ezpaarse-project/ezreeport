@@ -1,7 +1,8 @@
 import type { UserPermissions } from '~/modules/auth/types';
 import { getCurrentPermissions } from '~/modules/auth/methods';
 
-import { type LambdaFunction, isSDKFunction } from './decorator';
+import type { LambdaFunction } from './decorator';
+import { isSDKFunction } from './decorator';
 
 let currentUserPermissions: UserPermissions | undefined;
 
@@ -15,8 +16,8 @@ export async function refreshPermissions(): Promise<void> {
 /**
  * Check if the user have the permission to use the function
  *
- * @param fnc The function
- * @param namespaceId The namespaces where the function can be used, check if at least one is true
+ * @param fnc - The function
+ * @param namespaceId - The namespaces where the function can be used, check if at least one is true
  *
  * @returns If the user have the permission
  */

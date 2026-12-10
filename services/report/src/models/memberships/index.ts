@@ -7,26 +7,26 @@ import prisma from '~/lib/prisma';
 import type { PaginationType } from '~/models/pagination/types';
 import { buildPaginatedRequest } from '~/models/pagination';
 
-import {
-  type BulkMembershipResultType,
-  type BulkMembershipType,
-  type InputMembershipType,
-  Membership,
-  type MembershipType,
+import type {
+  BulkMembershipResultType,
+  BulkMembershipType,
+  InputMembershipType,
+  MembershipType,
 } from './types';
+import { Membership } from './types';
 
-type FindOneMembership = {
+interface FindOneMembership {
   username: string;
   namespaceId: string;
-};
+}
 
 const logger = appLogger.child({ model: 'memberships', scope: 'models' });
 
 /**
  * Get all memberships
  *
- * @param filters Filters options
- * @param pagination Pagination options
+ * @param filters - Filters options
+ * @param pagination - Pagination options
  *
  * @returns All memberships following pagination
  */
@@ -59,7 +59,7 @@ export async function getAllMemberships(
 /**
  * Get one membership
  *
- * @param param0 The membership's username and namespace
+ * @param param0 - The membership's username and namespace
  *
  * @returns The found membership, or `null` if not found
  */
@@ -77,7 +77,7 @@ export async function getMembership({
 /**
  * Create a new membership, throws if constraint is broken
  *
- * @param data The membership's data
+ * @param data - The membership's data
  *
  * @returns The created membership
  */
@@ -99,8 +99,8 @@ export async function createMembership(
 /**
  * Edit a membership, throws if membership doesn't exists or if constraint is broken
  *
- * @param param0 The membership's username and namespace
- * @param data The membership's data
+ * @param param0 - The membership's username and namespace
+ * @param data - The membership's data
  *
  * @returns The edited membership
  */
@@ -126,7 +126,7 @@ export async function editMembership(
 /**
  * Delete a membership, throws if membership doesn't exists
  *
- * @param param0 The membership's username and namespace
+ * @param param0 - The membership's username and namespace
  *
  * @returns The deleted membership
  */
@@ -151,7 +151,7 @@ export async function deleteMembership({
 /**
  * Get count of memberships
  *
- * @param filters Filters options
+ * @param filters - Filters options
  *
  * @returns Count of memberships
  */
@@ -170,7 +170,7 @@ export async function countMemberships({
 /**
  * Get if membership exists
  *
- * @param param0 The membership's username and namespace
+ * @param param0 - The membership's username and namespace
  *
  * @returns True if membership exists
  */
@@ -188,7 +188,7 @@ export async function doesMembershipExist(
 /**
  * Shorthand to get a composite id of a membership
  *
- * @param param0 The membership
+ * @param param0 - The membership
  *
  * @returns The composite id
  */
@@ -198,7 +198,7 @@ const getMembershipId = ({ username, namespaceId }: FindOneMembership) =>
 /**
  * Replace many memberships
  *
- * @param data The memberships
+ * @param data - The memberships
  *
  * @returns Summary of operations
  */

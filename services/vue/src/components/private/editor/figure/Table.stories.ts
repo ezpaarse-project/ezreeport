@@ -1,9 +1,7 @@
 import type { Meta } from '@storybook/vue3-vite';
+import type { TableColumn } from '~sdk/helpers/figures';
 import type { TemplateFilter } from '~sdk/helpers/filters';
-import {
-  type TableColumn,
-  createTableFigureHelper,
-} from '~sdk/helpers/figures';
+import { createTableFigureHelper } from '~sdk/helpers/figures';
 
 import { useStory } from '~/__mocks__/utils';
 

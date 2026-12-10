@@ -184,6 +184,8 @@
 
 <script setup lang="ts">
   import type { VDataTable } from 'vuetify/components';
+  import type { TemplateHelper } from '~sdk/helpers/templates';
+  import type { Template } from '~sdk/templates';
   import {
     mdiCog,
     mdiContentCopy,
@@ -197,14 +199,12 @@
     mdiViewGridOutline,
   } from '@mdi/js';
   import {
-    type TemplateHelper,
     changeTemplateVisibility,
     createTemplateHelper,
     createTemplateHelperFrom,
     templateHelperToJSON,
   } from '~sdk/helpers/templates';
   import {
-    type Template,
     createTemplate,
     deleteTemplate,
     getAllTemplates,

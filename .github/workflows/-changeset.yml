@@ -61,7 +61,7 @@ jobs:
 
       - name: Add tags 🔖
         run: |
-          pnpm changeset tag
+          pnpm changeset git-tag
 
           # GitHub doesn't trigger workflows if more than 3 tags are pushed simultaneously,
           # so we push them one by one (and avoid pushing already pushed tags)

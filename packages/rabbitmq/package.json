@@ -21,14 +21,14 @@
   },
   "dependencies": {},
   "devDependencies": {
-    "amqplib": "^2.0.1",
+    "amqplib": "^2.4.3",
     "typescript": "catalog:dev",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "peerDependencies": {
     "pino": "catalog:"
   },
   "engines": {
-    "node": "^20 || ^22 || ^24"
+    "node": "^20 || ^22 || ^24 || ^26"
   }
 }

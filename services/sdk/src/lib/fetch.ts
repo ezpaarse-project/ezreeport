@@ -1,5 +1,7 @@
-import { type $Fetch, ofetch } from 'ofetch';
-import { type Socket, io } from 'socket.io-client';
+import type { $Fetch } from 'ofetch';
+import type { Socket } from 'socket.io-client';
+import { ofetch } from 'ofetch';
+import { io } from 'socket.io-client';
 
 export interface ApiAuthOptions {
   token?: string;
@@ -76,8 +78,8 @@ const prepareSocketCreator = (
 /**
  * Prepare the client for the rest of the SDK, will update config if needed
  *
- * @param baseURL Base HTTP URL of the API
- * @param auth Auth options to be authenticated
+ * @param baseURL - Base HTTP URL of the API
+ * @param auth - Auth options to be authenticated
  */
 export function prepareClient(
   baseURL: string | URL,

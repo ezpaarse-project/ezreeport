@@ -16,11 +16,9 @@
 </template>
 
 <script setup lang="ts">
+  import type { AggregationType } from '~sdk/helpers/aggregations';
   import { mdiSelectGroup } from '@mdi/js';
-  import {
-    type AggregationType,
-    aggregationTypes,
-  } from '~sdk/helpers/aggregations';
+  import { aggregationTypes } from '~sdk/helpers/aggregations';
 
   import type { InnerBaseAggregation } from '~/lib/aggregations';
 

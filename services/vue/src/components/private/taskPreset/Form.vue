@@ -156,6 +156,8 @@
 </template>
 
 <script setup lang="ts">
+  import type { InputTaskPreset, TaskPreset } from '~sdk/task-presets';
+  import type { Template } from '~sdk/templates';
   import {
     mdiCalendarRefresh,
     mdiCalendarSearch,
@@ -167,13 +169,8 @@
     mdiViewGrid,
   } from '@mdi/js';
   import { RECURRENCES } from '~sdk/helpers/tasks';
-  import {
-    type InputTaskPreset,
-    type TaskPreset,
-    createTaskPreset,
-    upsertTaskPreset,
-  } from '~sdk/task-presets';
-  import { type Template, getAllTemplates, getTemplate } from '~sdk/templates';
+  import { createTaskPreset, upsertTaskPreset } from '~sdk/task-presets';
+  import { getAllTemplates, getTemplate } from '~sdk/templates';
 
   const modelValue = defineModel<TaskPreset | undefined>();
 

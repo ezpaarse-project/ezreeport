@@ -128,6 +128,7 @@
 </template>
 
 <script setup lang="ts">
+  import type { TemplateFilter } from '~sdk/helpers/filters';
   import {
     mdiCursorText,
     mdiFilterPlus,
@@ -138,7 +139,7 @@
     mdiRename,
     mdiTools,
   } from '@mdi/js';
-  import { type TemplateFilter, isRawFilter } from '~sdk/helpers/filters';
+  import { isRawFilter } from '~sdk/helpers/filters';
 
   // Component props
   const props = defineProps<{
@@ -147,10 +148,10 @@
   }>();
 
   // Component events
-  defineEmits<{
+  defineEmits<
     /** Filter created or updated */
-    (event: 'update:modelValue', value: TemplateFilter): void;
-  }>();
+    (event: 'update:modelValue', value: TemplateFilter) => void
+  >();
 
   // Utils composables
   const { t } = useI18n();

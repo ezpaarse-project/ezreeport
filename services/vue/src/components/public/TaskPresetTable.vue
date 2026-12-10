@@ -202,6 +202,7 @@
 
 <script setup lang="ts">
   import type { VDataTable } from 'vuetify/components';
+  import type { TaskPreset } from '~sdk/task-presets';
   import {
     mdiCog,
     mdiContentCopy,
@@ -216,7 +217,6 @@
   } from '@mdi/js';
   import { changeTaskPresetVisibility } from '~sdk/helpers/task-presets';
   import {
-    type TaskPreset,
     createTaskPreset,
     deleteTaskPreset,
     getAllTaskPresets,

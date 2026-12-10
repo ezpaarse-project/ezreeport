@@ -11,9 +11,9 @@ import { ensureArray } from '@ezreeport/models/lib/utils';
 
 import config from '~/lib/config';
 
+import type { Access } from '~/models/access';
 import type { UserType } from '~/models/users/types';
 import {
-  type Access,
   getNamespacesOfUser,
   getUserByToken,
   registerRoute,
@@ -26,7 +26,7 @@ const { adminKey } = config;
 /**
  * Pre-validation hook that checks if a user token is provided, valid and used by a user.
  *
- * @param request The fastify Request
+ * @param request - The fastify Request
  */
 const requireUser: preValidationHookHandler = async (request) => {
   // Getting token
@@ -53,7 +53,7 @@ const requireUser: preValidationHookHandler = async (request) => {
  *
  * Needs @see {requireUser}
  *
- * @param request The fastify Request
+ * @param request - The fastify Request
  */
 // oxlint-disable-next-line require-await
 const requireAdmin: preValidationHookHandler = async (request) => {
@@ -65,7 +65,7 @@ const requireAdmin: preValidationHookHandler = async (request) => {
 /**
  * Pre-validation hook that checks if an API key is provided and valid
  *
- * @param request The fastify Request
+ * @param request - The fastify Request
  */
 // oxlint-disable-next-line require-await
 const requireAPIKey: preValidationHookHandler = async (request) => {
@@ -88,9 +88,9 @@ const requireAPIKey: preValidationHookHandler = async (request) => {
 /**
  * Gets pre-validation hooks to the route if needed
  *
- * @param routeConfig The route options
- * @param routeConfig.ezrAuth Options about auth
- * @param registerName Name to register the route, if not present it won't be registered
+ * @param routeConfig - The route options
+ * @param routeConfig.ezrAuth - Options about auth
+ * @param registerName - Name to register the route, if not present it won't be registered
  *
  * @returns The pre-validation hooks to add
  */
@@ -134,7 +134,7 @@ function preparePreValidation(
 /**
  * Fastify plugin to secure ressources by adding pre-validation hooks when a route is registered
  *
- * @param fastify The fastify instance
+ * @param fastify - The fastify instance
  */
 // oxlint-disable-next-line require-await - Needs to be async
 const authBasePlugin: FastifyPluginAsync = async (fastify) => {
@@ -175,8 +175,8 @@ export const authPlugin = fp(authBasePlugin, {
 /**
  * Utility function to restrict namespaces of a list to the ones of the user
  *
- * @param request The fastify Request
- * @param namespacesIds The provided namespace ids, if not provided default to all
+ * @param request - The fastify Request
+ * @param namespacesIds - The provided namespace ids, if not provided default to all
  *
  * @returns The ids of namespaces that the user have access, if undefined user have access to all
  */
@@ -204,8 +204,8 @@ export async function restrictNamespaces<Request extends FastifyRequest>(
 /**
  * Utility function to check if user have access to namespace
  *
- * @param request The fastify Request
- * @param namespaceId The id of the namespace
+ * @param request - The fastify Request
+ * @param namespaceId - The id of the namespace
  */
 export async function requireAllowedNamespace<Request extends FastifyRequest>(
   request: Request,

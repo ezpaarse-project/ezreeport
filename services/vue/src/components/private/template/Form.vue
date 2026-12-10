@@ -212,6 +212,7 @@
 </template>
 
 <script setup lang="ts">
+  import type { TemplateHelper } from '~sdk/helpers/templates';
   import {
     mdiArrowExpand,
     mdiCalendarSearch,
@@ -226,10 +227,7 @@
     mdiViewGrid,
     mdiViewGridPlus,
   } from '@mdi/js';
-  import {
-    type TemplateHelper,
-    hasTemplateChanged,
-  } from '~sdk/helpers/templates';
+  import { hasTemplateChanged } from '~sdk/helpers/templates';
 
   // Components props
   const props = defineProps<{
@@ -240,10 +238,10 @@
   }>();
 
   // Components events
-  const emit = defineEmits<{
+  const emit = defineEmits<
     /** Updated template */
-    (event: 'update:modelValue', value: TemplateHelper): void;
-  }>();
+    (event: 'update:modelValue', value: TemplateHelper) => void
+  >();
 
   // Utils composables
   const { t } = useI18n();

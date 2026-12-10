@@ -135,12 +135,12 @@
     "@types/node": "catalog:",
     "@types/object-hash": "^3.0.6",
     "native-events": "npm:events@^3.3.0",
-    "serve": "^14.2.6",
+    "serve": "^14.2.8",
     "tsdown": "catalog:build",
     "typedoc": "^0.28.20",
     "typescript": "catalog:dev"
   },
   "engines": {
-    "node": "^14 || ^16 || ^18 || ^20 || ^22 || ^24"
+    "node": "^14 || ^16 || ^18 || ^20 || ^22 || ^24 || ^26"
   }
 }

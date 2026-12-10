@@ -21,10 +21,8 @@
 </template>
 
 <script setup lang="ts">
-  import {
-    type FigureAggregation,
-    isRawAggregation,
-  } from '~sdk/helpers/aggregations';
+  import type { FigureAggregation } from '~sdk/helpers/aggregations';
+  import { isRawAggregation } from '~sdk/helpers/aggregations';
 
   // Components props
   const props = defineProps<{

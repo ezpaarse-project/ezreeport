@@ -27,9 +27,9 @@
     "@ezreeport/dates": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:dev",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "engines": {
-    "node": "^20 || ^22 || ^24"
+    "node": "^20 || ^22 || ^24 || ^26"
   }
 }

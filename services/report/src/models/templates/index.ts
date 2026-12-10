@@ -8,14 +8,14 @@ import prisma from '~/lib/prisma';
 import type { PaginationType } from '~/models/pagination/types';
 import { buildPaginatedRequest } from '~/models/pagination';
 
-import {
-  type InputTemplateType,
-  Template,
-  type TemplateIncludeFieldsType,
-  type TemplateQueryFiltersType,
-  type TemplateTagType,
-  type TemplateType,
+import type {
+  InputTemplateType,
+  TemplateIncludeFieldsType,
+  TemplateQueryFiltersType,
+  TemplateTagType,
+  TemplateType,
 } from './types';
+import { Template } from './types';
 
 const { defaultTemplate } = config;
 
@@ -50,7 +50,7 @@ function applyIncludes(
 /**
  * Get all templates
  *
- * @param pagination Pagination options
+ * @param pagination - Pagination options
  *
  * @returns All templates following pagination
  */
@@ -92,7 +92,7 @@ export async function getAllTemplates(
 /**
  * Get one template
  *
- * @param id The template's id
+ * @param id - The template's id
  *
  * @returns The found template, or `null` if not found
  */
@@ -115,8 +115,8 @@ export async function getTemplate(
 /**
  * Utility to create needed template tags
  *
- * @param input The tags to ensure
- * @param tx The prisma client (or transaction)
+ * @param input - The tags to ensure
+ * @param tx - The prisma client (or transaction)
  *
  * @returns Created tags
  */
@@ -139,7 +139,7 @@ function createNeededTemplateTags(
 /**
  * Create a new template, throws if constraint is broken
  *
- * @param data The template's data
+ * @param data - The template's data
  *
  * @returns The created template
  */
@@ -169,8 +169,8 @@ export async function createTemplate(
 /**
  * Edit a template, throws if template doesn't exists or if constraint is broken
  *
- * @param id Template's id
- * @param data The template's data
+ * @param id - Template's id
+ * @param data - The template's data
  *
  * @returns The edited template
  */
@@ -202,7 +202,7 @@ export async function editTemplate(
 /**
  * Delete a template, throws if template doesn't exists
  *
- * @param id Template's id
+ * @param id - Template's id
  *
  * @returns The deleted template
  */
@@ -221,7 +221,7 @@ export async function deleteTemplate(id: string): Promise<TemplateType> {
 /**
  * Get count of templates
  *
- * @param filters Template filters
+ * @param filters - Template filters
  *
  * @returns Count of templates
  */
@@ -246,7 +246,7 @@ export async function countTemplates(
 /**
  * Get if template exists
  *
- * @param id The template's id
+ * @param id - The template's id
  *
  * @returns True if template exists
  */

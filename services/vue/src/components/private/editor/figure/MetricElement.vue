@@ -51,10 +51,10 @@
   }>();
 
   // Components events
-  defineEmits<{
+  defineEmits<
     /** Click on the close button */
-    (event: 'click:close', value: MouseEvent): void;
-  }>();
+    (event: 'click:close', value: MouseEvent) => void
+  >();
 
   /** The icon to display based on format */
   const formatIcon = computed(

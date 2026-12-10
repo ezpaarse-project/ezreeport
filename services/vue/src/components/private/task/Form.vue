@@ -355,7 +355,9 @@
 </template>
 
 <script setup lang="ts">
+  import type { TaskHelper } from '~sdk/helpers/tasks';
   import type { Namespace } from '~sdk/namespaces';
+  import type { Template } from '~sdk/templates';
   import {
     mdiArrowExpand,
     mdiCalendarRefresh,
@@ -379,12 +381,11 @@
   import { getCurrentNamespaces } from '~sdk/auth';
   import {
     RECURRENCES,
-    type TaskHelper,
     getLayoutsOfHelpers,
     hasTaskChanged,
   } from '~sdk/helpers/tasks';
   import { createTemplateHelperFrom } from '~sdk/helpers/templates';
-  import { type Template, getAllTemplates, getTemplate } from '~sdk/templates';
+  import { getAllTemplates, getTemplate } from '~sdk/templates';
 
   import { isEmail } from '~/utils/validate';
 

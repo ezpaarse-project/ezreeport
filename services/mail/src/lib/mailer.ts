@@ -1,4 +1,5 @@
-import { type Transporter, createTransport } from 'nodemailer';
+import type { Transporter } from 'nodemailer';
+import { createTransport } from 'nodemailer';
 
 import type { HeartbeatType } from '@ezreeport/heartbeats/types';
 

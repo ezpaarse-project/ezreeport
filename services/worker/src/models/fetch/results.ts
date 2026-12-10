@@ -9,23 +9,26 @@ export type FetchResultValue = string | number | boolean;
 
 type EsResponse = ElasticTypes.MsearchResponseItem<Record<string, unknown>>;
 type EsAggregationResult = Record<string, ElasticTypes.AggregationsAggregate>;
-type EsBucket = { key: FetchResultValue; [x: string]: unknown };
+interface EsBucket {
+  key: FetchResultValue;
+  [x: string]: unknown;
+}
 
 /**
  * Item of data fetched
  */
-export type FetchResultItem = {
+export interface FetchResultItem {
   key: FetchResultValue;
   keyAsString?: string;
   value: FetchResultValue;
   valueAsString?: string;
   [x: string]: FetchResultValue | undefined;
-};
+}
 
 /**
  * Asserts that the ES response contains no errors, and have actual usable data
  *
- * @param response The raw ES repsponse
+ * @param response - The raw ES repsponse
  */
 function checkEsErrors(
   response: EsResponse,
@@ -90,7 +93,7 @@ function checkEsErrors(
 /**
  * Ensure that buckets are an array
  *
- * @param buckets ES buckets
+ * @param buckets - ES buckets
  *
  * @returns Array of ES buckets
  */
@@ -107,10 +110,10 @@ function ensureEsBuckets(
 /**
  * Flatten ES buckets into one array, usable for figures
  *
- * @param rawBuckets ES buckets
- * @param elements Array of elements (extracted from figure parameters)
- * @param getKeyName Function to get the key name
- * @param index Current level
+ * @param rawBuckets - ES buckets
+ * @param elements - Array of elements (extracted from figure parameters)
+ * @param getKeyName - Function to get the key name
+ * @param index - Current level
  *
  * @returns Array of FetchResultItems
  */
@@ -171,8 +174,8 @@ function flattenEsBuckets<Element extends Record<string, unknown>>(
 /**
  * Sort data for figures
  *
- * @param data The fetched data
- * @param figure The figure
+ * @param data - The fetched data
+ * @param figure - The figure
  *
  * @returns Sorted data
  */
@@ -204,9 +207,9 @@ function sortData(
 /**
  * Extract data for figures
  *
- * @param figure The figure
- * @param aggregations The aggregation results
- * @param count The count of document found
+ * @param figure - The figure
+ * @param aggregations - The aggregation results
+ * @param count - The count of document found
  *
  * @returns Array of ResultItems
  */
@@ -299,8 +302,8 @@ const handleOtherEsResults: HandleEsResultsFnc = ({ params }, esData) => {
 /**
  * Extract data from ElasticSearch response and handle errors
  *
- * @param response The ES response
- * @param figure The figure
+ * @param response - The ES response
+ * @param figure - The figure
  *
  * @returns Sorted data
  */

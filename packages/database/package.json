@@ -30,19 +30,19 @@
     "check": "tsc --noEmit --skipLibCheck"
   },
   "dependencies": {
-    "prisma": "^7.9.0"
+    "prisma": "^7.10.1"
   },
   "devDependencies": {
-    "@dotenvx/dotenvx": "^2.18.0",
-    "@prisma/adapter-pg": "^7.9.0",
-    "@prisma/client": "^7.9.0",
+    "@dotenvx/dotenvx": "^2.38.2",
+    "@ezreeport/heartbeats": "workspace:*",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "typescript": "catalog:dev"
   },
   "peerDependencies": {
-    "@ezreeport/heartbeats": "workspace:*",
     "pino": "catalog:"
   },
   "engines": {
-    "node": "^20 || ^22 || ^24"
+    "node": "^20 || ^22 || ^24 || ^26"
   }
 }

@@ -9,13 +9,13 @@ import { appLogger } from '~/lib/logger';
 import type { FetchResultItem } from '~/models/fetch/results';
 import type { PDFReport } from '~/models/render/pdf/types';
 
-type TableColumn = {
+interface TableColumn {
   header: string;
   metric?: boolean;
   styles: Partial<AutoTable.Styles>;
-};
+}
 
-export type TableParams = {
+export interface TableParams {
   tableWidth?: number;
   startY?: number;
   margin?: AutoTable.MarginPaddingInput;
@@ -25,16 +25,16 @@ export type TableParams = {
   title?: string;
   columns?: TableColumn[];
   total?: boolean;
-};
+}
 
 const logger = appLogger.child({ scope: 'jspdf' });
 
 /**
  * Add table to PDF
  *
- * @param doc The PDF report
- * @param data The data
- * @param spec The params given to jspdf-autotable
+ * @param doc - The PDF report
+ * @param data - The data
+ * @param spec - The params given to jspdf-autotable
  */
 export function addTableToPDF(
   doc: PDFReport,

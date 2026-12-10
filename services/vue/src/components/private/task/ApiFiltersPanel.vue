@@ -95,14 +95,14 @@
   } from '@mdi/js';
   import { RECURRENCES } from '~sdk/helpers/tasks';
 
-  type TaskFilters = {
+  interface TaskFilters {
     namespaceId?: string[];
     ['nextRun.from']?: Date;
     ['nextRun.to']?: Date;
     enabled?: boolean;
     ['extends.tags']?: string[];
     recurrence?: Recurrence;
-  };
+  }
 
   // Component props
   const modelValue = defineModel<boolean>({ required: true });

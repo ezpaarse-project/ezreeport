@@ -1,7 +1,8 @@
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import createKnex, { type Knex } from 'knex';
+import type { Knex } from 'knex';
+import createKnex from 'knex';
 
 import config from '~/lib/config';
 import { appLogger } from '~/lib/logger';

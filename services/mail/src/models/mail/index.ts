@@ -5,10 +5,11 @@ import type Mail from 'nodemailer/lib/mailer';
 import mjml2html from 'mjml';
 import nunjucks from 'nunjucks';
 
+import type { Phrase } from '@ezreeport/i18n';
 import type { MailReportQueueDataType } from '@ezreeport/models/queues';
 import type { TemplateLocaleType } from '@ezreeport/models/templates';
 import { format } from '@ezreeport/dates';
-import { type Phrase, t } from '@ezreeport/i18n';
+import { t } from '@ezreeport/i18n';
 
 import config from '~/lib/config';
 import { appLogger } from '~/lib/logger';
@@ -24,7 +25,7 @@ const {
 nunjucks.configure(templateDir);
 const images = readdirSync(join(templateDir, 'images'));
 
-export type MailOptions = {
+export interface MailOptions {
   to: string[] | string;
   cc?: string[] | string;
   bcc?: string[] | string;
@@ -34,7 +35,7 @@ export type MailOptions = {
     text: string;
   };
   attachments?: Mail.Attachment[];
-};
+}
 
 export function getFilename(data: MailReportQueueDataType): string {
   let filename = [

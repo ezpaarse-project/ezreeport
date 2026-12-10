@@ -3,16 +3,13 @@ import { ensureSchema } from '@ezreeport/models/lib/zod';
 
 import prisma from '~/lib/prisma';
 
-import {
-  type InputTaskActivityType,
-  TaskActivity,
-  type TaskActivityType,
-} from './types';
+import type { InputTaskActivityType, TaskActivityType } from './types';
+import { TaskActivity } from './types';
 
 /**
  * Create a new activity, throws if constraint is broken
  *
- * @param data The activity's data
+ * @param data - The activity's data
  *
  * @returns The created activity
  */

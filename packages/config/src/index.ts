@@ -5,11 +5,11 @@ import config from 'config';
 
 const ERR_CAUSE = 'ERR_CONFIG_CHANGED';
 
-type MinimalLogger = {
+interface MinimalLogger {
   log: (message: string) => void;
   levels?: Record<string, unknown>;
   meta?: Record<string, unknown>;
-};
+}
 
 const DEFAULT_LEVELS = {
   debug: 20,
@@ -20,9 +20,9 @@ const DEFAULT_LEVELS = {
 /**
  * Setup watcher for a config file
  *
- * @param path The path to watch
- * @param signal Signal to abort
- * @param logger Logger
+ * @param path - The path to watch
+ * @param signal - Signal to abort
+ * @param logger - Logger
  */
 async function setupConfigWatcher(
   path: string,
@@ -75,7 +75,7 @@ async function setupConfigWatcher(
 /**
  * Watch all config sources
  *
- * @param logger Logger
+ * @param logger - Logger
  */
 function watchConfigSources(logger: MinimalLogger): void {
   const sources = config.util.getConfigSources();
@@ -102,19 +102,19 @@ function watchConfigSources(logger: MinimalLogger): void {
   }
 }
 
-type WatcherOptions = {
+interface WatcherOptions {
   logger: MinimalLogger;
-};
+}
 
-type Options = {
+interface Options {
   watch?: WatcherOptions;
-};
+}
 
 /**
  * Setup config by making it type ready
  *
- * @param opts Options to setup config
- * @param opts.watch If provided, watch the config file and exit process on change
+ * @param opts - Options to setup config
+ * @param opts.watch - If provided, watch the config file and exit process on change
  *
  * @returns The parsed and typed config
  */

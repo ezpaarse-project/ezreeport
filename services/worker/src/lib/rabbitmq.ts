@@ -30,7 +30,7 @@ const connectOpts: rabbitmq.Options.Connect = {
  *
  * Handles automatic re-connection and graceful shutdown
  *
- * @param setup Init function where rabbitmq connection is passed,
+ * @param setup - Init function where rabbitmq connection is passed,
  * will be called on each re-connection
  *
  * @returns When first callback resolves

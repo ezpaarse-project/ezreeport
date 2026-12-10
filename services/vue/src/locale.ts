@@ -10,7 +10,7 @@ const messages = {
 
 type MessagesType = (typeof messages)[keyof typeof messages];
 
-export type LocalesOptions = {
+export interface LocalesOptions {
   i18n: I18n;
   namespaces?: {
     label?:
@@ -20,12 +20,12 @@ export type LocalesOptions = {
           fr?: string;
         };
   };
-};
+}
 
 /**
  * Register ezREEPORT's messages into provided i18n
  *
- * @param options The options for registering locales
+ * @param options - The options for registering locales
  */
 export function registerLocales(options: LocalesOptions): void {
   for (const entry of Object.entries(messages)) {

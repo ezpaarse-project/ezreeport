@@ -6,9 +6,9 @@ import type {
   TemplateLocale,
 } from '~/modules/templates';
 
+import type { TemplateBodyHelper } from './body';
 import type { TemplateTagMap } from './tags';
 import {
-  type TemplateBodyHelper,
   createTemplateBodyHelper,
   createTemplateBodyHelperFrom,
   templateHelperBodyToJSON,

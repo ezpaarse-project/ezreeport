@@ -153,6 +153,11 @@
 </template>
 
 <script setup lang="ts">
+  import type {
+    FigureOrder,
+    TableColumn,
+    TableFigureHelper,
+  } from '~sdk/helpers/figures';
   import { dragAndDrop } from '@formkit/drag-and-drop/vue';
   import {
     mdiDelete,
@@ -164,9 +169,6 @@
     mdiTableColumn,
   } from '@mdi/js';
   import {
-    type FigureOrder,
-    type TableColumn,
-    type TableFigureHelper,
     addTableColumnOfHelper,
     getAllTableColumnKeysOfHelper,
     getTableColumnKey,
@@ -183,10 +185,10 @@
   }>();
 
   // Components events
-  const emit = defineEmits<{
+  const emit = defineEmits<
     /** Updated figure */
-    (event: 'update:modelValue', value: TableFigureHelper): void;
-  }>();
+    (event: 'update:modelValue', value: TableFigureHelper) => void
+  >();
 
   // Utils composables
   const { t } = useI18n();
@@ -266,7 +268,7 @@
   /**
    * Open the column form
    *
-   * @param column The column to edit
+   * @param column - The column to edit
    */
   function openColumnForm(column?: TableColumn) {
     updatedColumn.value = column;
@@ -276,7 +278,7 @@
   /**
    * Remove a column
    *
-   * @param column The column to remove
+   * @param column - The column to remove
    */
   function removeColumn(column: TableColumn) {
     try {
@@ -293,7 +295,7 @@
   /**
    * Upsert the column
    *
-   * @param column The column
+   * @param column - The column
    */
   function setColumn(column: TableColumn) {
     try {

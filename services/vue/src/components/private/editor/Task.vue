@@ -92,6 +92,8 @@
 </template>
 
 <script setup lang="ts">
+  import type { AnyLayoutHelper, TaskLayoutHelper } from '~sdk/helpers/layouts';
+  import type { TaskBodyHelper } from '~sdk/helpers/tasks';
   import type { TemplateBodyHelper } from '~sdk/helpers/templates';
   import {
     mdiFormatPageBreak,
@@ -101,14 +103,11 @@
     mdiSelection,
   } from '@mdi/js';
   import {
-    type AnyLayoutHelper,
-    type TaskLayoutHelper,
     createTaskLayoutHelper,
     createTaskLayoutHelperFrom,
     taskLayoutHelperToJSON,
   } from '~sdk/helpers/layouts';
   import {
-    type TaskBodyHelper,
     addLayoutOfHelper,
     getLayoutsOfHelpers,
     removeLayoutOfHelper,

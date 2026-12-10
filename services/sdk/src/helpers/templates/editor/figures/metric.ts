@@ -1,11 +1,9 @@
 import type { TemplateBodyFigure, TemplateFilter } from '~/modules/templates';
 
 import type { FigureAggregation } from '../aggregations';
+import type { FigureHelperWithFilters } from './base';
 import type { FigureOrder } from './utils';
-import {
-  type FigureHelperWithFilters,
-  createFigureHelperWithFilters,
-} from './base';
+import { createFigureHelperWithFilters } from './base';
 
 /**
  * Type for labels used in metrics

@@ -13,7 +13,7 @@ export interface Period extends Omit<RawPeriod, 'start' | 'end'> {
 /**
  * Transform raw data from JSON, to JS usable data
  *
- * @param period Raw period
+ * @param period - Raw period
  *
  * @returns Parsed period
  */

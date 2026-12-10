@@ -40,10 +40,10 @@
   }>();
 
   // Component events
-  const emit = defineEmits<{
+  const emit = defineEmits<
     /** Aggregation updated */
-    (event: 'update:modelValue', value: FigureRawAggregation): void;
-  }>();
+    (event: 'update:modelValue', value: FigureRawAggregation) => void
+  >();
 
   const rulesRef = useTemplateRef('rulesRef');
 

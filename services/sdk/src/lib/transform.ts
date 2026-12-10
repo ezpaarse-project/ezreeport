@@ -11,7 +11,7 @@ type CreatedObject<Raw> = Omit<Raw, 'createdAt'> & {
 /**
  * Transform an object with `createdAt` as a string, to an object with `createdAt` as a Date
  *
- * @param raw Original object
+ * @param raw - Original object
  *
  * @returns Copy of object
  */
@@ -35,7 +35,7 @@ type UpdatedObject<Raw> = Omit<Raw, 'updatedAt'> & {
 /**
  * Transform an object with `updatedAt` as a string, to an object with `updatedAt` as a Date
  *
- * @param raw Original object
+ * @param raw - Original object
  *
  * @returns Copy of object
  */
@@ -56,7 +56,7 @@ type CreatedUpdatedObject<Raw> = CreatedObject<Raw> & UpdatedObject<Raw>;
  * Transform an object with `createdAt` & `updatedAt` as a string,
  * to an object with `createdAt` & `updatedAt` as a Date
  *
- * @param raw Original object
+ * @param raw - Original object
  *
  * @returns Copy of object
  */

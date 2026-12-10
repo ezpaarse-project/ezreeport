@@ -72,11 +72,11 @@
   // Util composables
   const { t } = useI18n();
 
-  type IconDefinition = {
+  interface IconDefinition {
     show: boolean;
     style?: CSSProperties;
     tooltip?: string;
-  };
+  }
 
   /** Icons to display, represent the column style */
   const styleIcons = computed((): [string, IconDefinition][] => {

@@ -91,14 +91,14 @@
 
 <script setup lang="ts">
   import type { TemplateTagMap } from '~sdk/helpers/templates';
+  import type { InputTemplateTag, TemplateTag } from '~sdk/template-tags';
   import { mdiPlus, mdiPlusCircleOutline, mdiTag } from '@mdi/js';
-  import {
-    type InputTemplateTag,
-    type TemplateTag,
-    getAllTemplateTags,
-  } from '~sdk/template-tags';
+  import { getAllTemplateTags } from '~sdk/template-tags';
 
-  type TagWithKey = { key: string; tag: TemplateTag | InputTemplateTag };
+  interface TagWithKey {
+    key: string;
+    tag: TemplateTag | InputTemplateTag;
+  }
 
   // Components props
   const props = defineProps<{
@@ -109,10 +109,10 @@
   }>();
 
   // Components events
-  const emit = defineEmits<{
+  const emit = defineEmits<
     /** Updated tags */
-    (event: 'update:modelValue', value: TemplateTagMap): void;
-  }>();
+    (event: 'update:modelValue', value: TemplateTagMap) => void
+  >();
 
   /** Should show the tag form */
   const isFormVisible = shallowRef(false);
@@ -153,7 +153,7 @@
   /**
    * Open the tag form
    *
-   * @param item The tag to edit
+   * @param item - The tag to edit
    */
   function openTagForm(item?: TagWithKey): void {
     if (item && 'id' in item.tag) {
@@ -168,7 +168,7 @@
   /**
    * Upsert the tag
    *
-   * @param tag The tag to set
+   * @param tag - The tag to set
    */
   function setTag(tag: TemplateTag | InputTemplateTag): void {
     let key = 'id' in tag ? tag.id : tag.name;
@@ -186,7 +186,7 @@
   /**
    * Delete a tag
    *
-   * @param key The tag's key
+   * @param key - The tag's key
    */
   function removeTag(key: string): void {
     props.modelValue.delete(key);

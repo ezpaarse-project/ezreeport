@@ -1,5 +1,6 @@
+import type { Task } from '~/modules/tasks';
 import { assignDependencies } from '~/helpers/permissions/decorator';
-import { type Task, getTask, upsertTask } from '~/modules/tasks';
+import { getTask, upsertTask } from '~/modules/tasks';
 
 export * from './editor';
 export * from './recurrence';
@@ -7,8 +8,8 @@ export * from './recurrence';
 /**
  * Change enable state of a task
  *
- * @param taskOrId Task or Task's id
- * @param enabled New state
+ * @param taskOrId - Task or Task's id
+ * @param enabled - New state
  *
  * @returns Updated task
  */

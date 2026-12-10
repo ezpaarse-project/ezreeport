@@ -1,10 +1,10 @@
 import type { AnyFigureHelper } from '~sdk/helpers/figures';
 import type { TemplateBodyGrid } from '~sdk/templates';
 
-type Position = {
+interface Position {
   col: number;
   row: number;
-};
+}
 
 export function slotToGridPosition(slot: number, maxCols: number): Position {
   const col = slot % maxCols;

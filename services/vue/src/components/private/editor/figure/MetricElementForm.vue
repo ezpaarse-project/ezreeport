@@ -94,6 +94,7 @@
 </template>
 
 <script setup lang="ts">
+  import type { MetricLabel } from '~sdk/helpers/figures';
   import {
     mdiCodeBraces,
     mdiFormatPaint,
@@ -104,7 +105,7 @@
     mdiRename,
   } from '@mdi/js';
   import { isRawAggregation } from '~sdk/helpers/aggregations';
-  import { type MetricLabel, getMetricLabelKey } from '~sdk/helpers/figures';
+  import { getMetricLabelKey } from '~sdk/helpers/figures';
 
   // Helper to describe which parameters can be used
   const FORMAT_PARAMETERS = {
@@ -121,10 +122,10 @@
   }>();
 
   // Components events
-  const emit = defineEmits<{
+  const emit = defineEmits<
     /** Updated label */
-    (event: 'update:modelValue', value: MetricLabel): void;
-  }>();
+    (event: 'update:modelValue', value: MetricLabel) => void
+  >();
 
   // Util composables
   const { t, te } = useI18n();
@@ -219,7 +220,7 @@
   /**
    * Check if the label is unique
    *
-   * @param val The value
+   * @param val - The value
    *
    * @returns `true` if valid or error
    */

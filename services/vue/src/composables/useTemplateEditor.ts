@@ -4,12 +4,12 @@ import { getIndexMapping } from '~sdk/elastic';
 
 import { elasticTypeAliases, elasticTypeIcons } from '~/lib/elastic';
 
-type Options = {
+interface Options {
   grid?: TemplateBodyGrid;
   index?: string;
   dateField?: string;
   namespaceId?: string;
-};
+}
 
 // Utils functions
 const mappingToOption = (field: string, type: string) => ({
@@ -32,36 +32,36 @@ const dateField = ref<string>('');
 const mappingItems = computed(() =>
   Object.entries(mapping.value)
     .map(([field, type]) => mappingToOption(field, type))
-    .sort((itemA, itemB) => itemA.value.localeCompare(itemB.value))
+    .toSorted((itemA, itemB) => itemA.value.localeCompare(itemB.value))
 );
+
+/**
+ * Refresh mapping
+ *
+ * @param index - Index to refresh
+ */
+async function refreshMapping(index: string): Promise<void> {
+  try {
+    const data = await getIndexMapping(index, namespaceId.value);
+    mapping.value = data;
+  } catch {
+    mapping.value = {};
+  }
+}
+
+function updateDateField(val: string): void {
+  dateField.value = val;
+}
 
 // oxlint-disable-next-line max-lines-per-function
 export default function useTemplateEditor(defaultOptions?: Options) {
   const { t } = useI18n();
 
   /**
-   * Refresh mapping
-   *
-   * @param index Index to refresh
-   */
-  async function refreshMapping(index: string): Promise<void> {
-    try {
-      const data = await getIndexMapping(index, namespaceId.value);
-      mapping.value = data;
-    } catch {
-      mapping.value = {};
-    }
-  }
-
-  function updateDateField(val: string): void {
-    dateField.value = val;
-  }
-
-  /**
    * Get options to use in a combobox
    *
-   * @param type Type or types of field required (use aliases)
-   * @param vars Variables to add to selection
+   * @param type - Type or types of field required (use aliases)
+   * @param vars - Variables to add to selection
    *
    * @returns Options to use
    */

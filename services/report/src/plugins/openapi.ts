@@ -1,5 +1,6 @@
+import type { FastifyDynamicSwaggerOptions } from '@fastify/swagger';
 import type { FastifyPluginAsync, FastifySchema } from 'fastify';
-import swagger, { type FastifyDynamicSwaggerOptions } from '@fastify/swagger';
+import swagger from '@fastify/swagger';
 import swaggerUi from '@fastify/swagger-ui';
 import fp from 'fastify-plugin';
 
@@ -16,10 +17,10 @@ export const schemas = {
   },
 };
 
-type PluginOptions = {
+interface PluginOptions {
   transform?: FastifyDynamicSwaggerOptions['transform'];
   transformObject?: FastifyDynamicSwaggerOptions['transformObject'];
-};
+}
 
 const OPENAPI_INFOS = {
   contact: {
@@ -91,7 +92,7 @@ const wrapTransformWithAuth =
 /**
  * Fastify plugin to setup openapi
  *
- * @param fastify The fastify instance
+ * @param fastify - The fastify instance
  */
 const openapiBasePlugin: FastifyPluginAsync<PluginOptions> = async (
   fastify,

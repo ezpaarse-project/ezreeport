@@ -1,8 +1,8 @@
 import type { Task } from '~/modules/tasks';
 import type { TemplateFilter } from '~/modules/templates';
 
+import type { TaskLayoutHelper } from '../../templates/editor/layouts';
 import {
-  type TaskLayoutHelper,
   createTaskLayoutHelperFrom,
   taskLayoutHelperToJSON,
 } from '../../templates/editor/layouts';

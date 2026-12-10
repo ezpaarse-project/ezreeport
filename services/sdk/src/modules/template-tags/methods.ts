@@ -1,11 +1,11 @@
-import {
-  type ApiDeletedResponse,
-  type ApiRequestOptions,
-  type ApiResponse,
-  type ApiResponsePaginated,
-  type SdkPaginated,
-  apiRequestOptionsToQuery,
+import type {
+  ApiDeletedResponse,
+  ApiRequestOptions,
+  ApiResponse,
+  ApiResponsePaginated,
+  SdkPaginated,
 } from '~/lib/api';
+import { apiRequestOptionsToQuery } from '~/lib/api';
 import { client } from '~/lib/fetch';
 
 import { assignPermission } from '~/helpers/permissions/decorator';
@@ -44,7 +44,7 @@ assignPermission(getAllTemplateTags, 'GET /template-tags', true);
 /**
  * Get template tag info
  *
- * @param tagOrId Template tag or template tag's id
+ * @param tagOrId - Template tag or template tag's id
  *
  * @returns template tag info
  */
@@ -71,7 +71,7 @@ assignPermission(getTemplateTag, 'GET /template-tags/:id', true);
 /**
  * Create a new template tag
  *
- * @param tag Template tag's data
+ * @param tag - Template tag's data
  *
  * @returns Created template tag's info
  */
@@ -93,7 +93,7 @@ assignPermission(createTemplateTag, 'POST /template-tags');
 /**
  * Update or create a template tag
  *
- * @param tag Template tag's data **with id**
+ * @param tag - Template tag's data **with id**
  *
  * @returns Updated/Created template tag's info
  */
@@ -116,7 +116,7 @@ assignPermission(upsertTemplateTag, 'PUT /template-tags/:id');
 /**
  * Delete a template tag
  *
- * @param tagOrId Template tag or template tag's id
+ * @param tagOrId - Template tag or template tag's id
  *
  * @returns Whether the template tag was deleted
  */

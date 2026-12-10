@@ -13,8 +13,8 @@ function isLogLevel(level: string): level is Level {
 /**
  * Log request with status code and time
  *
- * @param request The fastify request
- * @param reply The fastify response, if exist
+ * @param request - The fastify request
+ * @param reply - The fastify response, if exist
  */
 function logRequest(request: FastifyRequest, reply?: FastifyReply): void {
   const end = process.uptime();
@@ -43,7 +43,7 @@ function logRequest(request: FastifyRequest, reply?: FastifyReply): void {
 /**
  * Fastify plugin to format response and log requests
  *
- * @param fastify The fastify instance
+ * @param fastify - The fastify instance
  */
 // oxlint-disable-next-line require-await - Needs async
 const loggerBasePlugin: FastifyPluginAsync = async (fastify) => {

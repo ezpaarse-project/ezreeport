@@ -1,4 +1,5 @@
-import { type Locale, formatDate } from 'date-fns';
+import type { Locale } from 'date-fns';
+import { formatDate } from 'date-fns';
 import { enGB, fr } from 'date-fns/locale';
 
 const dateFnsLocales: Record<string, Locale> = {

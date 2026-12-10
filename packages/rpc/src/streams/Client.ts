@@ -1,33 +1,30 @@
+import type { Readable, Writable } from 'node:stream';
 import { randomUUID } from 'node:crypto';
-import { PassThrough, type Readable, type Writable } from 'node:stream';
+import { PassThrough } from 'node:stream';
 
 import type { Logger } from 'pino';
 
-import {
-  type JSONMessageTransport,
-  type JSONMessageTransportQueue,
-  parseJSONMessage,
-  type rabbitmq,
-  sendJSONMessage,
+import type {
+  JSONMessageTransport,
+  JSONMessageTransportQueue,
+  rabbitmq,
 } from '@ezreeport/rabbitmq';
+import { parseJSONMessage, sendJSONMessage } from '@ezreeport/rabbitmq';
 
+import type { RPCStreamRequestType, RPCStreamResponseType } from './types';
 import { setIdleTimeout } from '../timeout';
 import { readStreamFromQueue, writeStreamIntoQueue } from './queue-streams';
-import {
-  type RPCStreamRequestType,
-  RPCStreamResponse,
-  type RPCStreamResponseType,
-} from './types';
+import { RPCStreamResponse } from './types';
 
 type OnMessageFnc<ResponseType extends RPCStreamResponseType> = (
   msg: rabbitmq.ConsumeMessage,
   data: ResponseType
 ) => Promise<void> | void;
 
-type ResponseQueue = {
+interface ResponseQueue {
   correlationId: string;
   replyTo: string;
-};
+}
 
 type RPCClientTransport = JSONMessageTransport<JSONMessageTransportQueue>;
 

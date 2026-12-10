@@ -14,11 +14,8 @@ import type {
   PDFReportInit,
   PDFResult,
 } from './types';
-import {
-  type PDFLoadedImageAsset,
-  loadImageAsset,
-  registerJSPDFFont,
-} from './utils';
+import type { PDFLoadedImageAsset } from './utils';
+import { loadImageAsset, registerJSPDFFont } from './utils';
 
 const { logos } = config.pdf;
 const { fontFamily, fonts } = config.report;
@@ -41,7 +38,7 @@ export const getIconAsset = (name: string): PDFLoadedImageAsset | undefined =>
 /**
  * Load asset by reading file and storing it into RAM
  *
- * @param asset The asset to load
+ * @param asset - The asset to load
  */
 async function loadImage({ path, link }: PDFAsset): Promise<void> {
   const data = await readFile(path, 'base64');
@@ -63,7 +60,7 @@ async function loadImage({ path, link }: PDFAsset): Promise<void> {
 /**
  * Load asset by reading file and storing it into RAM
  *
- * @param path The path to asset
+ * @param path - The path to asset
  */
 async function loadIcon(path: string): Promise<void> {
   const icon = basename(path, extname(path));
@@ -82,7 +79,7 @@ async function loadIcon(path: string): Promise<void> {
 /**
  * Load font by registering into jsPDF VFS
  *
- * @param font The font to load
+ * @param font - The font to load
  */
 async function loadPDFFont({
   path,
@@ -189,7 +186,7 @@ function printHeaderLogos(doc: PDFReportInit): void {
 /**
  * Print PDF's header
  *
- * @param doc The PDF document
+ * @param doc - The PDF document
  *
  * @returns The total height of header with MARGIN
  */
@@ -202,7 +199,7 @@ function printHeader(doc: PDFReportInit): number {
 /**
  * Print PDF's footer
  *
- * @param doc The PDF document
+ * @param doc - The PDF document
  *
  * @returns The total height of footer with margin
  */
@@ -257,7 +254,7 @@ function printFooter(doc: PDFReportInit): number {
 /**
  * Print page numbers, export PDF and reset document
  *
- * @param doc The PDF document
+ * @param doc - The PDF document
  *
  * @returns Rendered PDF document
  */
@@ -299,7 +296,7 @@ function renderDoc(doc: PDFReportInit): PDFResult {
 /**
  * Shorthand to add a page to the PDF with header + footer
  *
- * @param doc The PDF document
+ * @param doc - The PDF document
  */
 function addDocPage(doc: PDFReportInit): void {
   doc.pdf.addPage();
@@ -310,7 +307,7 @@ function addDocPage(doc: PDFReportInit): void {
 /**
  * Init jsPDF & calculate some vars
  *
- * @param params Specific options
+ * @param params - Specific options
  *
  * @returns The report
  */

@@ -11,7 +11,7 @@ import type { Index, Mapping } from './types';
  *
  * Providing a query will resolve it
  *
- * @param namespace The concerned namespace. **Needed if not admin**
+ * @param namespace - The concerned namespace. **Needed if not admin**
  *
  * @returns The list of available indices
  */
@@ -39,8 +39,8 @@ assignPermission(getAllIndices, 'GET /elastic/indices', true);
 /**
  * Get mapping of an specific index
  *
- * @param index The index (can be a wildcard)
- * @param namespace The concerned namespace. **Needed if not admin**
+ * @param index - The index (can be a wildcard)
+ * @param namespace - The concerned namespace. **Needed if not admin**
  *
  * @returns The list of available indices
  */

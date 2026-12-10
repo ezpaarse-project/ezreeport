@@ -1,6 +1,8 @@
-import { I18n, type LocaleCatalog } from 'i18n';
+import type { LocaleCatalog } from 'i18n';
+import { I18n } from 'i18n';
 
-import { type DateArg, formatDate, locales } from '@ezreeport/dates';
+import type { DateArg } from '@ezreeport/dates';
+import { formatDate, locales } from '@ezreeport/dates';
 
 import type { Flatten } from './flatten';
 // oxlint-disable-next-line import/extensions

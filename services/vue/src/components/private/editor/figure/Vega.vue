@@ -132,10 +132,10 @@
   }>();
 
   // Components events
-  const emit = defineEmits<{
+  const emit = defineEmits<
     /** Updated figure */
-    (event: 'update:modelValue', value: VegaFigureHelper): void;
-  }>();
+    (event: 'update:modelValue', value: VegaFigureHelper) => void
+  >();
 
   // Utils composables
   const { t } = useI18n();

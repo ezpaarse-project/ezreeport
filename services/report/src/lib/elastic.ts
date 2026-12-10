@@ -1,8 +1,8 @@
-import {
-  Client,
-  type ClientOptions,
-  type estypes as ElasticTypes,
+import type {
+  ClientOptions,
+  estypes as ElasticTypes,
 } from '@elastic/elasticsearch';
+import { Client } from '@elastic/elasticsearch';
 import { merge } from 'lodash';
 
 import type { HeartbeatType } from '@ezreeport/heartbeats/types';
@@ -57,7 +57,7 @@ function getElasticClient(): Client {
 /**
  * Simplify mapping by flattening object using dot notation
  *
- * @param properties Elastic raw mapping
+ * @param properties - Elastic raw mapping
  *
  * @returns Map of dot notation keys and type as value
  */
@@ -111,7 +111,7 @@ export async function elasticPing(): Promise<
 /**
  * Shorthand to list indices with elastic
  *
- * @param runAs The user to impersonate (see https://www.elastic.co/guide/en/elasticsearch/reference/7.17/run-as-privilege.html)
+ * @param runAs - The user to impersonate (see https://www.elastic.co/guide/en/elasticsearch/reference/7.17/run-as-privilege.html)
  *
  * @returns The indices names
  */
@@ -139,8 +139,8 @@ export async function elasticListIndices(runAs?: string): Promise<string[]> {
 /**
  * Shorthand to get index mapping with elastic
  *
- * @param indexName name of the index
- * @param runAs The user to impersonate (see https://www.elastic.co/guide/en/elasticsearch/reference/7.17/run-as-privilege.html)
+ * @param indexName - name of the index
+ * @param runAs - The user to impersonate (see https://www.elastic.co/guide/en/elasticsearch/reference/7.17/run-as-privilege.html)
  *
  * @returns The js-like index mapping
  */

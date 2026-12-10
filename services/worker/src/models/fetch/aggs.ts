@@ -1,14 +1,14 @@
 import type { estypes as ElasticTypes } from '@elastic/elasticsearch';
 import { merge } from 'lodash';
 
-import { prettifyError } from '@ezreeport/models/lib/zod';
-import {
-  type BasicFigureAggType,
-  FigureAgg,
-  type FigureAggType,
-  type FigureType,
-  type FiltersFigureAggType,
+import type {
+  BasicFigureAggType,
+  FigureAggType,
+  FigureType,
+  FiltersFigureAggType,
 } from '@ezreeport/models/templates';
+import { prettifyError } from '@ezreeport/models/lib/zod';
+import { FigureAgg } from '@ezreeport/models/templates';
 
 import TemplateError from '~/models/generation/errors';
 
@@ -37,11 +37,11 @@ function transformEsAggFilters(
 /**
  * Transform aggregation to ElasticSearch's format
  *
- * @param agg The aggregation extracted from figure params
- * @param name The name of the aggregation
- * @param dateField The date field of the ES index
- * @param calendarInterval The calendar interval to give to any `date_histogram`
- * @param subAggs The sub aggregations
+ * @param agg - The aggregation extracted from figure params
+ * @param name - The name of the aggregation
+ * @param dateField - The date field of the ES index
+ * @param calendarInterval - The calendar interval to give to any `date_histogram`
+ * @param subAggs - The sub aggregations
  *
  * @returns ElasticSearch's format
  */
@@ -109,8 +109,8 @@ function transformEsAgg(
 /**
  * Check if an aggregation exists, and if so check if it's valid
  *
- * @param schema The schema
- * @param value The value
+ * @param schema - The schema
+ * @param value - The value
  *
  * @see {@link assertIsSchema}
  */
@@ -133,10 +133,10 @@ function assertFigureAgg(aggregation: unknown): aggregation is FigureAggType {
 /**
  * Merge extracted buckets and metric into one aggregation
  *
- * @param extracted The extracted buckets and metric
- * @param dateField The date field of the ES index
- * @param calendarInterval The calendar interval to give to any `date_histogram`
- * @param order The order of the aggregation
+ * @param extracted - The extracted buckets and metric
+ * @param dateField - The date field of the ES index
+ * @param calendarInterval - The calendar interval to give to any `date_histogram`
+ * @param order - The order of the aggregation
  *
  * @returns One big aggregation
  */
@@ -194,9 +194,9 @@ function mergeExtractedEsBuckets(
 /**
  * Extract aggregations for figures
  *
- * @param figure The figure
- * @param dateField The date field of the ES index
- * @param calendarInterval The calendar interval to give to any `date_histogram`
+ * @param figure - The figure
+ * @param dateField - The date field of the ES index
+ * @param calendarInterval - The calendar interval to give to any `date_histogram`
  *
  * @returns Array of aggregations, or buckets and metric to merge in one aggregation
  */
@@ -295,9 +295,9 @@ const extractOtherEsAggregations: ExtractEsAggregationsFnc = ({ params }) => {
 /**
  * Prepare aggregations for ElasticSearch based on figures parameters
  *
- * @param figure The figure
- * @param dateField The date field of the ES index
- * @param calendarInterval The calendar interval to give to any `date_histogram`
+ * @param figure - The figure
+ * @param dateField - The date field of the ES index
+ * @param calendarInterval - The calendar interval to give to any `date_histogram`
  *
  * @returns Object with `aggregations` ready to be sent to ElasticSearch
  */

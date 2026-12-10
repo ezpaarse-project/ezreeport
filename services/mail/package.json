@@ -34,12 +34,12 @@
     "@ezreeport/rabbitmq": "workspace:*",
     "@ezreeport/rpc": "workspace:*",
     "@ezreeport/simple-http": "workspace:*",
-    "@types/mjml": "^5.0.0",
+    "@types/mjml": "^5.4.2",
     "@types/node": "catalog:",
-    "@types/nodemailer": "^8.0.1",
+    "@types/nodemailer": "^8.0.2",
     "@types/nunjucks": "^3.2.6",
-    "mjml": "^5.4.0",
-    "nodemailer": "^9.0.3",
+    "mjml": "^5.4.1",
+    "nodemailer": "^9.1.1",
     "nunjucks": "^3.2.4",
     "pino-pretty": "catalog:dev",
     "tsdown": "catalog:build",
@@ -47,6 +47,6 @@
     "typescript": "catalog:dev"
   },
   "engines": {
-    "node": "^20 || ^22 || ^24"
+    "node": "^20 || ^22 || ^24 || ^26"
   }
 }

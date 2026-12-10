@@ -1,17 +1,14 @@
+import type { Template } from '~/modules/templates';
 import { assignDependencies } from '~/helpers/permissions/decorator';
-import {
-  type Template,
-  getTemplate,
-  upsertTemplate,
-} from '~/modules/templates';
+import { getTemplate, upsertTemplate } from '~/modules/templates';
 
 export * from './editor';
 
 /**
  * Change visibility of a template
  *
- * @param templateOrId Template or Template's id
- * @param hidden New state
+ * @param templateOrId - Template or Template's id
+ * @param hidden - New state
  *
  * @returns Updated template
  */

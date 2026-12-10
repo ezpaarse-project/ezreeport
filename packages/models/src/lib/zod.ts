@@ -7,7 +7,7 @@ import { ensureArray } from './utils';
 /**
  * Format Zod Issue
  *
- * @param issue Original Zod Issue
+ * @param issue - Original Zod Issue
  *
  * @returns Simplified Zod Issue
  */
@@ -20,9 +20,9 @@ export function simplifyZodIssue(
 /**
  * Ensure data matches schema, throws if doesn't match
  *
- * @param schema The zod schema
- * @param data The data
- * @param errorMessage Function to generate error message
+ * @param schema - The zod schema
+ * @param data - The data
+ * @param errorMessage - Function to generate error message
  *
  * @returns The data passed through schema
  */

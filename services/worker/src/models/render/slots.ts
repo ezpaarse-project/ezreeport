@@ -13,7 +13,7 @@ import type { Area, Margin, Size } from './types';
  * The math that function is using is crappy and kinda black magic (ty Geogebra) and should
  * be reworked at some time.
  *
- * @param value The margin you want to apply
+ * @param value - The margin you want to apply
  *
  * @returns The modifier
  *
@@ -25,9 +25,9 @@ const calcModifier = (value: number): number =>
 /**
  * Generate slots according to template's grid definition
  *
- * @param viewport Page's viewport
- * @param grid Template's grid definition
- * @param margin Spaces between 2 slots
+ * @param viewport - Page's viewport
+ * @param grid - Template's grid definition
+ * @param margin - Spaces between 2 slots
  *
  * @returns The slots position & dimensions
  */
@@ -73,10 +73,10 @@ export function generateSlots(
 /**
  * Resolve size to add when slots are manually provided in template
  *
- * @param indices Slots indices wanted by template
- * @param nextSlot Next slot wanted by template
- * @param grid Template's grid definition
- * @param margin Spaces between 2 slots
+ * @param indices - Slots indices wanted by template
+ * @param nextSlot - Next slot wanted by template
+ * @param grid - Template's grid definition
+ * @param margin - Spaces between 2 slots
  *
  * @returns The size to add to the base slot
  */
@@ -121,12 +121,12 @@ function resolveManualFigureSlot(
 /**
  * Resolve slot used by current iteration
  *
- * @param slots Possible slots (@see {@link generateSlots})
- * @param figures Current layout's figures
- * @param figureIndex Current iteration of figure
- * @param grid Template's grid definition
- * @param viewport Page's viewport
- * @param margin Spaces between 2 slots
+ * @param slots - Possible slots (@see {@link generateSlots})
+ * @param figures - Current layout's figures
+ * @param figureIndex - Current iteration of figure
+ * @param grid - Template's grid definition
+ * @param viewport - Page's viewport
+ * @param margin - Spaces between 2 slots
  *
  * @returns The figure & the slot
  */

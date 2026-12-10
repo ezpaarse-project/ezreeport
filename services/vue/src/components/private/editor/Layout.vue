@@ -35,19 +35,19 @@
 
 <script setup lang="ts">
   import type { AnyFigureHelper } from '~sdk/helpers/figures';
+  import type { AnyLayoutHelper } from '~sdk/helpers/layouts';
   import { mdiDelete } from '@mdi/js';
   import {
-    type AnyLayoutHelper,
     addFigureOfHelper,
     removeFigureOfHelper,
     updateFigureOfHelper,
   } from '~sdk/helpers/layouts';
 
-  type Element = {
+  interface Element {
     id: string;
     figure?: AnyFigureHelper;
     slot: number;
-  };
+  }
 
   // Components props
   const props = defineProps<{
@@ -58,10 +58,10 @@
   }>();
 
   // Components events
-  const emit = defineEmits<{
+  const emit = defineEmits<
     /** Updated layout */
-    (event: 'update:modelValue', value: AnyLayoutHelper): void;
-  }>();
+    (event: 'update:modelValue', value: AnyLayoutHelper) => void
+  >();
 
   // Utils composables
   const { grid } = useTemplateEditor();
@@ -86,7 +86,7 @@
     }));
 
     // If no unusedElement slots, return
-    if (unusedSlots.value.length <= 0) {
+    if (unusedSlots.value.length === 0) {
       return elementList;
     }
 

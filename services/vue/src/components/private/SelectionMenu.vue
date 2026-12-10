@@ -38,9 +38,7 @@
     text: string;
   }>();
 
-  defineEmits<{
-    (event: 'update:modelValue', selection: string[]): void;
-  }>();
+  defineEmits<(event: 'update:modelValue', selection: string[]) => void>();
 
   const open = ref(false);
 </script>

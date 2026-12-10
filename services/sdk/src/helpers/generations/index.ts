@@ -1,5 +1,6 @@
+import type { EventfulPromise } from '~/lib/promises';
 import { client } from '~/lib/fetch';
-import createEventfulPromise, { type EventfulPromise } from '~/lib/promises';
+import createEventfulPromise from '~/lib/promises';
 
 import type {
   Generation,
@@ -42,8 +43,8 @@ type ReportGenerationPromise = EventfulPromise<ReportResult, GenerationEvents>;
 /**
  * Start generation of a report and track progress
  *
- * @param taskOrId Task or Task's id
- * @param targets Override targets, also enable first level of debugging
+ * @param taskOrId - Task or Task's id
+ * @param targets - Override targets, also enable first level of debugging
  *
  * @fires #started When generation started. See `GenerationStartedEvent`.
  * @fires #progress When generation progress. See `GenerationProgressEvent`. Job's progress is
@@ -87,7 +88,7 @@ export const generateAndListenReportOfTask = (
             // oxlint-disable-next-line prefer-await-to-then
             .then((result) => resolve(result))
             // oxlint-disable-next-line prefer-await-to-then
-            .catch((_err) => {
+            .catch(() => {
               /** */
             });
         }
@@ -107,8 +108,8 @@ assignDependencies(generateAndListenReportOfTask, [
 /**
  * Listen to all generations
  *
- * @param onUpdate Function to call when a generation is updated
- * @param namespaces Namespaces to listen to
+ * @param onUpdate - Function to call when a generation is updated
+ * @param namespaces - Namespaces to listen to
  *
  * @returns Function to remove listener
  */

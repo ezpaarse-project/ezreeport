@@ -1,5 +1,6 @@
+import type { MaybeRefOrGetter } from 'vue';
 import { createEventHook, useDebounceFn } from '@vueuse/core';
-import { type MaybeRefOrGetter, ref, toValue, watch } from 'vue';
+import { ref, toValue, watch } from 'vue';
 
 function getInitialJson(initial: MaybeRefOrGetter<unknown>): string {
   const original = toValue(initial);

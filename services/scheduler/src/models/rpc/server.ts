@@ -1,4 +1,5 @@
-import { RPCServer, type RPCServerRouter } from '@ezreeport/rpc/server';
+import type { RPCServerRouter } from '@ezreeport/rpc/server';
+import { RPCServer } from '@ezreeport/rpc/server';
 
 import type rabbitmq from '~/lib/rabbitmq';
 import { appLogger } from '~/lib/logger';

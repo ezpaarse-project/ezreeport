@@ -65,10 +65,10 @@
   }>();
 
   // Components events
-  const emit = defineEmits<{
+  const emit = defineEmits<
     /** Updated layer */
-    (event: 'update:modelValue', value: VegaLayer): void;
-  }>();
+    (event: 'update:modelValue', value: VegaLayer) => void
+  >();
 
   /** Backup of the layer, used when enabling/disabling */
   const { cloned: legendBackup, sync: syncBackup } = useCloned<VegaLegend>(

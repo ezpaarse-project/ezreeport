@@ -78,8 +78,9 @@
 </template>
 
 <script setup lang="ts">
+  import type { Cron } from '~sdk/crons';
   import { mdiCalendarEnd, mdiCalendarStart, mdiRefresh } from '@mdi/js';
-  import { type Cron, getAllCrons, updateCron } from '~sdk/crons';
+  import { getAllCrons, updateCron } from '~sdk/crons';
 
   // Components props
   const props = defineProps<{

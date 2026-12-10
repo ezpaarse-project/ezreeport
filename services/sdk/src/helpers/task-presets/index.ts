@@ -1,15 +1,12 @@
+import type { TaskPreset } from '~/modules/task-presets';
 import { assignDependencies } from '~/helpers/permissions/decorator';
-import {
-  type TaskPreset,
-  getTaskPreset,
-  upsertTaskPreset,
-} from '~/modules/task-presets';
+import { getTaskPreset, upsertTaskPreset } from '~/modules/task-presets';
 
 /**
  * Change visibility of a preset
  *
- * @param presetOrId Preset or Preset's id
- * @param hidden New state
+ * @param presetOrId - Preset or Preset's id
+ * @param hidden - New state
  *
  * @returns Updated preset
  */

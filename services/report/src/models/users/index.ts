@@ -10,13 +10,13 @@ import { generateToken } from '~/models/access';
 import { replaceMemberships } from '~/models/memberships';
 import { buildPaginatedRequest } from '~/models/pagination';
 
-import {
-  type BulkUserType,
-  type InputUserType,
-  User,
-  type UserQueryFiltersType,
-  type UserType,
+import type {
+  BulkUserType,
+  InputUserType,
+  UserQueryFiltersType,
+  UserType,
 } from './types';
+import { User } from './types';
 
 const logger = appLogger.child({ model: 'users', scope: 'models' });
 
@@ -36,8 +36,8 @@ function applyFilters(filters: UserQueryFiltersType): Prisma.UserWhereInput {
 /**
  * Get all users
  *
- * @param filters Filters options
- * @param pagination Pagination options
+ * @param filters - Filters options
+ * @param pagination - Pagination options
  *
  * @returns All users following pagination
  */
@@ -69,7 +69,7 @@ export async function getAllUsers(
 /**
  * Get one user
  *
- * @param username The user's username
+ * @param username - The user's username
  *
  * @returns The found user, or `null` if not found
  */
@@ -82,7 +82,7 @@ export async function getUser(username: string): Promise<UserType | null> {
 /**
  * Create a new user, throws if constraint is broken
  *
- * @param data The user's data
+ * @param data - The user's data
  *
  * @returns The created user
  */
@@ -108,8 +108,8 @@ export async function createUser(
 /**
  * Edit a user, throws if user doesn't exists or if constraint is broken
  *
- * @param username User's username
- * @param data The user's data
+ * @param username - User's username
+ * @param data - The user's data
  *
  * @returns The edited user
  */
@@ -136,7 +136,7 @@ export async function editUser(
 /**
  * Delete a user, throws if user doesn't exists
  *
- * @param username User's username
+ * @param username - User's username
  *
  * @returns The deleted user
  */
@@ -149,7 +149,7 @@ export async function deleteUser(username: string): Promise<UserType> {
 /**
  * Get count of users
  *
- * @param filters Filters options
+ * @param filters - Filters options
  *
  * @returns Count of users
  */
@@ -174,7 +174,7 @@ export async function countUsers(
 /**
  * Get if user exists
  *
- * @param username The user's username
+ * @param username - The user's username
  *
  * @returns True if user exists
  */
@@ -190,7 +190,7 @@ export async function doesUserExist(username: string): Promise<boolean> {
 /**
  * Replace many users
  *
- * @param data The users with or without memberships
+ * @param data - The users with or without memberships
  *
  * @returns Summary of operations
  */

@@ -34,7 +34,7 @@ export function initHttpRequests(): void {
   }
 
   // Warn if no domains was provided
-  if (bannedDomainsRegexp.length <= 0) {
+  if (bannedDomainsRegexp.length === 0) {
     warnNoBannedDomains();
     return;
   }
@@ -53,7 +53,7 @@ export const http = createFetch({
     },
     // Check if not attempting to request banned domain
     onRequest: ({ request }) => {
-      if (bannedDomainsRegexp.length <= 0) {
+      if (bannedDomainsRegexp.length === 0) {
         warnNoBannedDomains();
         return;
       }

@@ -93,7 +93,7 @@
    */
   function changeForm(type: AggFormsType, old: AggFormsType): void {
     // Define default value (if creating a new figure)
-    let def: FigureAggregation | undefined = undefined;
+    let def: FigureAggregation | undefined;
     switch (type) {
       case 'filters':
         def = { type: 'filters', values: [] } satisfies FigureFilterAggregation;

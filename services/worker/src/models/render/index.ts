@@ -40,7 +40,7 @@ export type RenderEventMap = Record<string, unknown[]> & {
   'render:layout': [layout: LayoutType];
 };
 
-type FigureRenderOptionsType = {
+interface FigureRenderOptionsType {
   figure: FigureType;
   slot: Area;
   grid: TemplateBodyGridType;
@@ -49,7 +49,7 @@ type FigureRenderOptionsType = {
   debug: boolean;
   colorMap: Map<string, string>;
   recurrence: RecurrenceType;
-};
+}
 
 async function renderFigureWithVega(
   doc: PDFReport,
@@ -83,7 +83,7 @@ async function renderFigureWithVega(
   });
 }
 
-type LayoutRenderOptionsType = {
+interface LayoutRenderOptionsType {
   layout: LayoutType;
   slots: Area[];
   grid: TemplateBodyGridType;
@@ -92,7 +92,7 @@ type LayoutRenderOptionsType = {
   debug: boolean;
   colorMap: Map<string, string>;
   recurrence: RecurrenceType;
-};
+}
 
 async function renderLayoutWithVega(
   doc: PDFReport,
@@ -133,7 +133,7 @@ async function renderLayoutWithVega(
   }
 }
 
-export type VegaRenderOptionsType = {
+export interface VegaRenderOptionsType {
   doc: {
     name: string;
     period: ReportPeriodType;
@@ -146,13 +146,13 @@ export type VegaRenderOptionsType = {
   debug: boolean;
   layouts: LayoutType[];
   grid: TemplateBodyGridType;
-};
+}
 
 /**
  * Generate PDF report with Vega
  *
- * @param options The options of renderer
- * @param events Event handler
+ * @param options - The options of renderer
+ * @param events - Event handler
  *
  * @fires #render:slots When base slots are generated.
  * @fires #render:figure When figure is added in a slot.

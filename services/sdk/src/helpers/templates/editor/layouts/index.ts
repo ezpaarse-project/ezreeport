@@ -1,6 +1,7 @@
 import type { AnyFigureHelper } from '../figures';
 import type { TaskLayoutHelper } from './tasks';
-import { type LayoutHelper, hashLayout } from './templates';
+import type { LayoutHelper } from './templates';
+import { hashLayout } from './templates';
 
 export type AnyLayoutHelper = LayoutHelper | TaskLayoutHelper;
 

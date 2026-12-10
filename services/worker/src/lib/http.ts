@@ -1,6 +1,7 @@
 import type { Server } from 'node:http';
 
-import { type Route, setupHTTPServer } from '@ezreeport/simple-http';
+import type { Route } from '@ezreeport/simple-http';
+import { setupHTTPServer } from '@ezreeport/simple-http';
 
 import config from '~/lib/config';
 import { appLogger } from '~/lib/logger';

@@ -2,29 +2,28 @@ import type { Readable, Writable } from 'node:stream';
 
 import type { Logger } from 'pino';
 
-import {
-  type JSONMessageTransport,
-  type JSONMessageTransportQueue,
-  parseJSONMessage,
-  type rabbitmq,
-  sendJSONMessage,
+import type {
+  JSONMessageTransport,
+  JSONMessageTransportQueue,
+  rabbitmq,
 } from '@ezreeport/rabbitmq';
+import { parseJSONMessage, sendJSONMessage } from '@ezreeport/rabbitmq';
 
-import { readStreamFromQueue, writeStreamIntoQueue } from './queue-streams';
-import {
-  type RPCReadStreamRequestType,
-  RPCStreamRequest,
-  type RPCStreamRequestType,
-  type RPCStreamResponseType,
-  type RPCWriteStreamRequestType,
+import type {
+  RPCReadStreamRequestType,
+  RPCStreamRequestType,
+  RPCStreamResponseType,
+  RPCWriteStreamRequestType,
 } from './types';
+import { readStreamFromQueue, writeStreamIntoQueue } from './queue-streams';
+import { RPCStreamRequest } from './types';
 
-export type RPCStreamRouter = {
+export interface RPCStreamRouter {
   // oxlint-disable-next-line no-explicit-any
   createWriteStream?: (...args: any[]) => Writable | Promise<Writable>;
   // oxlint-disable-next-line no-explicit-any
   createReadStream?: (...args: any[]) => Readable | Promise<Readable>;
-};
+}
 
 type RPCServerTransport = JSONMessageTransport<JSONMessageTransportQueue>;
 

@@ -3,27 +3,27 @@ import type {
   TemplateFilter,
 } from '~/modules/templates';
 
+import type { MdFigure } from './md';
+import type { MetricFigureHelper } from './metric';
+import type { TableFigureHelper } from './table';
 import type { FigureOrder } from './utils';
+import type { VegaFigureHelper } from './vega';
 import {
-  type MdFigure,
   createMdFigureHelper,
   createMdFigureHelperFrom,
   mdHelperParamsToJSON,
 } from './md';
 import {
-  type MetricFigureHelper,
   createMetricFigureHelper,
   createMetricFigureHelperFrom,
   metricHelperParamsToJSON,
 } from './metric';
 import {
-  type TableFigureHelper,
   createTableFigureHelper,
   createTableFigureHelperFrom,
   tableHelperParamsToJSON,
 } from './table';
 import {
-  type VegaFigureHelper,
   createVegaFigureHelper,
   createVegaFigureHelperFrom,
   vegaHelperParamsToJSON,
@@ -40,7 +40,7 @@ export type FigureHelperSet = Map<string, AnyFigureHelper>;
 /**
  * Create a figure helper
  *
- * @param figure The figure object
+ * @param figure - The figure object
  *
  * @returns The figure helper
  */
@@ -86,7 +86,7 @@ export function createFigureHelper(
 /**
  * Create a figure helper from a figure object
  *
- * @param figure The figure object
+ * @param figure - The figure object
  *
  * @returns The figure helper
  */
@@ -109,7 +109,7 @@ export function createFigureHelperFrom(figure: IFigure): AnyFigureHelper {
 /**
  * Create a figure object from a figure helper
  *
- * @param figure The figure helper
+ * @param figure - The figure helper
  *
  * @returns The figure object
  */

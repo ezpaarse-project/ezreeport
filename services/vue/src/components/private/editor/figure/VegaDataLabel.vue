@@ -109,10 +109,13 @@
   }>();
 
   // Components events
-  const emit = defineEmits<{
+  const emit = defineEmits<
     /** Updated options */
-    (event: 'update:modelValue', value: VegaDataLabelOptions | undefined): void;
-  }>();
+    (
+      event: 'update:modelValue',
+      value: VegaDataLabelOptions | undefined
+    ) => void
+  >();
 
   // Utils composables
   const { t } = useI18n();

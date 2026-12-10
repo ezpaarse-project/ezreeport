@@ -11,9 +11,9 @@ import type { Recurrence, RecurrenceOffset } from './types';
 /**
  * Get the period covered by a recurrence
  *
- * @param recurrence The recurrence
- * @param reference The date used as reference, defaults to today
- * @param offset The offset, negative for previous, positive for next, 0 for current, default to 0
+ * @param recurrence - The recurrence
+ * @param reference - The date used as reference, defaults to today
+ * @param offset - The offset, negative for previous, positive for next, 0 for current, default to 0
  *
  * @returns The period covered by the recurrence
  */
@@ -39,8 +39,8 @@ export async function getPeriodFromRecurrence(
 /**
  * Get the "nextDate" (next iteration of a report) from a recurrence and a reference
  *
- * @param recurrence The recurrence
- * @param reference The date used as reference, defaults to today
+ * @param recurrence - The recurrence
+ * @param reference - The date used as reference, defaults to today
  *
  * @returns The next iteration date
  */

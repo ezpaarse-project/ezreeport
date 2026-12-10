@@ -1,18 +1,18 @@
-export type Position = {
+export interface Position {
   // oxlint-disable-next-line id-length
   x: number;
   // oxlint-disable-next-line id-length
   y: number;
-};
+}
 
-export type Size = {
+export interface Size {
   width: number;
   height: number;
-};
+}
 
 export type Area = Position & Size;
 
-export type Margin = {
+export interface Margin {
   vertical: number;
   horizontal: number;
-};
+}

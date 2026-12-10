@@ -1,7 +1,8 @@
 // oxlint-disable-next-line no-unassigned-import
 import 'vuetify/styles';
+import type { VuetifyOptions } from 'vuetify';
 import { useI18n } from 'vue-i18n';
-import { type VuetifyOptions, createVuetify } from 'vuetify';
+import { createVuetify } from 'vuetify';
 import { Tooltip } from 'vuetify/directives';
 import { aliases, mdi } from 'vuetify/iconsets/mdi-svg';
 import { createVueI18nAdapter } from 'vuetify/locale/adapters/vue-i18n';

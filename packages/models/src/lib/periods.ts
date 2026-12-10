@@ -1,5 +1,5 @@
+import type { Duration } from '@ezreeport/dates';
 import {
-  type Duration,
   add,
   constants,
   endOfDay,
@@ -24,9 +24,9 @@ import { limitNumber } from './utils';
 /**
  * Get period based on Recurrence
  *
- * @param reference The date of reference
- * @param recurrence The recurrence
- * @param offset The offset, negative for previous, positive for next, 0 for current
+ * @param reference - The date of reference
+ * @param recurrence - The recurrence
+ * @param offset - The offset, negative for previous, positive for next, 0 for current
  *
  * @returns The period
  */
@@ -103,8 +103,8 @@ const safeOffsetInYear = (
 /**
  * Calculate next run date for the task
  *
- * @param initial Initial date of the task
- * @param recurrence The task recurrence
+ * @param initial - Initial date of the task
+ * @param recurrence - The task recurrence
  *
  * @returns The new date of the task
  */

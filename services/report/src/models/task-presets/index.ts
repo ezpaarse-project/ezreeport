@@ -5,14 +5,14 @@ import { appLogger } from '~/lib/logger';
 import prisma from '~/lib/prisma';
 
 import type { PaginationType } from '~/models/pagination/types';
-import { buildPaginatedRequest } from '~/models/pagination';
-import {
-  type InputTaskPresetType,
-  TaskPreset,
-  type TaskPresetIncludeFieldsType,
-  type TaskPresetQueryFiltersType,
-  type TaskPresetType,
+import type {
+  InputTaskPresetType,
+  TaskPresetIncludeFieldsType,
+  TaskPresetQueryFiltersType,
+  TaskPresetType,
 } from '~/models/task-presets/types';
+import { buildPaginatedRequest } from '~/models/pagination';
+import { TaskPreset } from '~/models/task-presets/types';
 
 const logger = appLogger.child({ model: 'task-presets', scope: 'models' });
 
@@ -67,8 +67,8 @@ function applyIncludes(
 /**
  * Get all task presets
  *
- * @param filters Filters options
- * @param pagination Pagination options
+ * @param filters - Filters options
+ * @param pagination - Pagination options
  *
  * @returns All task presets following pagination
  */
@@ -116,7 +116,7 @@ export async function getAllTaskPresets(
 /**
  * Get one task preset
  *
- * @param id The preset's id
+ * @param id - The preset's id
  *
  * @returns The found preset, or `null` if not found
  */
@@ -143,7 +143,7 @@ export async function getTaskPreset(
 /**
  * Create a new task preset, throws if constraint is broken
  *
- * @param data The preset's data
+ * @param data - The preset's data
  *
  * @returns The created preset
  */
@@ -171,8 +171,8 @@ export async function createTaskPreset(
 /**
  * Edit a task preset, throws if preset doesn't exists or if constraint is broken
  *
- * @param id Preset's id
- * @param data The preset's data
+ * @param id - Preset's id
+ * @param data - The preset's data
  *
  * @returns The edited preset
  */
@@ -202,7 +202,7 @@ export async function editTaskPreset(
 /**
  * Delete a task preset, throws if preset doesn't exists
  *
- * @param id Preset's id
+ * @param id - Preset's id
  *
  * @returns The deleted preset
  */
@@ -221,7 +221,7 @@ export async function deleteTaskPreset(id: string): Promise<TaskPresetType> {
 /**
  * Get count of presets
  *
- * @param filters Preset presets filters
+ * @param filters - Preset presets filters
  *
  * @returns Count of presets
  */
@@ -244,10 +244,10 @@ export async function countTaskPresets(
 }
 
 /**
-/**
+ * /**
  * Get if task preset exists
  *
- * @param id The preset's id
+ * @param id - The preset's id
  *
  * @returns True if task exists
  */

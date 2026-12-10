@@ -3,11 +3,8 @@ import objectHash from 'object-hash';
 
 import type { TemplateBodyLayout } from '~/modules/templates';
 
-import {
-  type AnyFigureHelper,
-  createFigureHelperFrom,
-  figureHelperToJSON,
-} from '../figures';
+import type { AnyFigureHelper } from '../figures';
+import { createFigureHelperFrom, figureHelperToJSON } from '../figures';
 
 export interface LayoutHelper {
   readonly id: string;

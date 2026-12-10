@@ -10,8 +10,8 @@ import type {
 
 import type { TemplateBodyHelper } from '../../templates/editor/body';
 import type { AnyLayoutHelper } from '../../templates/editor/layouts';
+import type { TaskBodyHelper } from './body';
 import {
-  type TaskBodyHelper,
   createTaskBodyHelper,
   createTaskBodyHelperFrom,
   taskBodyHelperToJSON,

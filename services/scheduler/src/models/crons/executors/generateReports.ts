@@ -17,7 +17,7 @@ const generateReports: Executor = async (logger) => {
   for (const { namespace, extends: template, ...task } of tasks) {
     // Resolve targets
     const targets = compact(task.targets);
-    if (targets.length <= 0) {
+    if (targets.length === 0) {
       logger.error({
         msg: "Targets can't be null",
         task: task.name,

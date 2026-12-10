@@ -10,40 +10,40 @@ import type { Area, Position, Size } from '~/models/render/types';
 import TemplateError from '~/models/generation/errors';
 import RenderError from '~/models/render/errors';
 
-type MetricLabel = {
+interface MetricLabel {
   text: string;
   data?: string; // Will be linked at some point
   format?: {
     type: 'date' | 'number';
     params?: string[];
   };
-};
+}
 
-type MetricParams = {
+interface MetricParams {
   // Auto fields
   start: Position;
   width: number;
   height: number;
   // Figure specific
   labels?: MetricLabel[];
-};
+}
 
 export type InputMetricParams = Omit<
   MetricParams,
   'width' | 'height' | 'start'
 >;
 
-type MetricDefault = {
+interface MetricDefault {
   font: Font;
   fontSize: number;
-};
+}
 
 /**
  * Format given value into date using given params
  *
- * @param origValue The value
- * @param params The params provided by the user
- * @param locale The locale to use
+ * @param origValue - The value
+ * @param params - The params provided by the user
+ * @param locale - The locale to use
  *
  * @returns The date as a string
  */
@@ -81,9 +81,9 @@ const formatDate = (
 /**
  * Format given value into number using given params
  *
- * @param origValue The value
- * @param params The params provided by the user
- * @param locale The locale to use
+ * @param origValue - The value
+ * @param params - The params provided by the user
+ * @param locale - The locale to use
  *
  * @returns The number as a string
  */
@@ -153,8 +153,8 @@ function formatValue(
 /**
  * Apply style for printing value
  *
- * @param pdf The pdf
- * @param def The default values of pdf
+ * @param pdf - The pdf
+ * @param def - The default values of pdf
  *
  * @returns The pdf
  */
@@ -166,8 +166,8 @@ const valueStyle = (
 /**
  * Apply style for printing key
  *
- * @param pdf The pdf
- * @param def The default values of pdf
+ * @param pdf - The pdf
+ * @param def - The default values of pdf
  *
  * @returns The pdf
  */
@@ -180,9 +180,9 @@ const keyStyle = (
 /**
  * Add metric figure to PDF
  *
- * @param doc The PDF report
- * @param inputData The data
- * @param params Other params
+ * @param doc - The PDF report
+ * @param inputData - The data
+ * @param params - Other params
  */
 export const addMetricToPDF = (
   doc: PDFReport,

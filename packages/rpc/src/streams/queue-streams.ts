@@ -3,13 +3,11 @@ import { createGunzip, createGzip } from 'node:zlib';
 
 import type { Logger } from 'pino';
 
-import {
-  parseJSONMessage,
-  type rabbitmq,
-  sendJSONMessage,
-} from '@ezreeport/rabbitmq';
+import type { rabbitmq } from '@ezreeport/rabbitmq';
+import { parseJSONMessage, sendJSONMessage } from '@ezreeport/rabbitmq';
 
-import { RPCStreamChunk, type RPCStreamChunkType } from './types';
+import type { RPCStreamChunkType } from './types';
+import { RPCStreamChunk } from './types';
 
 export async function writeStreamIntoQueue(
   channel: rabbitmq.Channel,

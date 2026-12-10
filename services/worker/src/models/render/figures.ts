@@ -210,7 +210,7 @@ const renderVegaChart: RenderFigureFnc = async (params) => {
   }
 
   // Render empty figure if no data
-  if (!params.data || params.data.length <= 0) {
+  if (!params.data || params.data.length === 0) {
     return renderEmptyVegaChart(params);
   }
 

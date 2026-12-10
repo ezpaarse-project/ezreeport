@@ -1,6 +1,6 @@
 import type { ApiRequestOptions, SdkPaginated } from '~sdk';
 
-type Options = {
+interface Options {
   itemsPerPage?: MaybeRef<number>;
   itemsPerPageOptions?: number[] | { title: string; value: number }[];
   sortBy?: string | undefined;
@@ -8,7 +8,7 @@ type Options = {
   filters?: Required<ApiRequestOptions>['filters'];
   include?: string[];
   immediate?: boolean;
-};
+}
 
 export default function useServerSidePagination<DataType>(
   fetchFn: (

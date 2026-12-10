@@ -4,11 +4,11 @@ import type { PaginationMeta, PaginationType } from '~/models/pagination/types';
 
 import { buildSuccessResponseWithMeta } from '~/routes/v2/responses';
 
-type PaginationOptions = {
+interface PaginationOptions {
   take?: number;
   skip: number;
   orderBy?: Record<string, 'asc' | 'desc'>;
-};
+}
 
 export function buildPaginatedRequest(
   pagination?: PaginationType

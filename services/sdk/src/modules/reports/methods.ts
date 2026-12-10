@@ -55,7 +55,7 @@ assignPermission(getAllReports, 'GET /reports');
 /**
  * Get all available reports of a task
  *
- * @param taskOrId Task or Task's id
+ * @param taskOrId - Task or Task's id
  *
  * @returns Object with keys being report IDs, values being files
  */
@@ -78,8 +78,8 @@ assignPermission(getReportsOfTask, 'GET /reports/:taskId', true);
 /**
  * Get a report file as a blob
  *
- * @param taskOrId Task or Task's id
- * @param path Path to the file
+ * @param taskOrId - Task or Task's id
+ * @param path - Path to the file
  *
  * @returns The blob
  */
@@ -105,8 +105,8 @@ assignPermission(
 /**
  * Get a report file as an array buffer
  *
- * @param taskOrId Task or Task's id
- * @param path Path to the file
+ * @param taskOrId - Task or Task's id
+ * @param path - Path to the file
  *
  * @returns The array buffer
  */
@@ -132,8 +132,8 @@ assignPermission(
 /**
  * Get a report file as a stream
  *
- * @param taskOrId Task or Task's id
- * @param path Path to the file
+ * @param taskOrId - Task or Task's id
+ * @param path - Path to the file
  *
  * @returns The stream
  */
@@ -159,8 +159,8 @@ assignPermission(
 /**
  * Get a report file as a text
  *
- * @param taskOrId Task or Task's id
- * @param path Path to the file
+ * @param taskOrId - Task or Task's id
+ * @param path - Path to the file
  *
  * @returns The text
  */
@@ -187,8 +187,8 @@ assignPermission(
  * Get a report file as a JSON object
  * The file should end with `.det.json`
  *
- * @param taskOrId Task or Task's id
- * @param path Path to the file
+ * @param taskOrId - Task or Task's id
+ * @param path - Path to the file
  *
  * @returns The JSON object
  */
@@ -213,9 +213,9 @@ assignPermission(
 /**
  * Start a report generation
  *
- * @param taskOrId Task or Task's id
- * @param targets Override targets, also enable first level of debugging
- * @param period Override period, must match task's recurrence
+ * @param taskOrId - Task or Task's id
+ * @param targets - Override targets, also enable first level of debugging
+ * @param period - Override period, must match task's recurrence
  *
  * @returns Data to get job, and so the progress of the generation
  */

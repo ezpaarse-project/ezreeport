@@ -1,14 +1,14 @@
 import type { Logger } from 'pino';
 
-import {
-  type JSONMessageTransport,
-  type JSONMessageTransportQueue,
-  parseJSONMessage,
-  type rabbitmq,
-  sendJSONMessage,
+import type {
+  JSONMessageTransport,
+  JSONMessageTransportQueue,
+  rabbitmq,
 } from '@ezreeport/rabbitmq';
+import { parseJSONMessage, sendJSONMessage } from '@ezreeport/rabbitmq';
 
-import { RPCRequest, type RPCRequestType, type RPCResponseType } from './types';
+import type { RPCRequestType, RPCResponseType } from './types';
+import { RPCRequest } from './types';
 
 export type RPCServerRouter = Record<
   string,

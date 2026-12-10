@@ -102,6 +102,7 @@
 </template>
 
 <script setup lang="ts">
+  import type { MetricFigureHelper, MetricLabel } from '~sdk/helpers/figures';
   import { dragAndDrop } from '@formkit/drag-and-drop/vue';
   import {
     mdiDragHorizontal,
@@ -110,8 +111,6 @@
     mdiPlus,
   } from '@mdi/js';
   import {
-    type MetricFigureHelper,
-    type MetricLabel,
     addMetricLabelOfHelper,
     getAllMetricLabelKeysOfHelper,
     getMetricLabelKey,
@@ -128,10 +127,10 @@
   }>();
 
   // Components events
-  const emit = defineEmits<{
+  const emit = defineEmits<
     /** Updated figure */
-    (event: 'update:modelValue', value: MetricFigureHelper): void;
-  }>();
+    (event: 'update:modelValue', value: MetricFigureHelper) => void
+  >();
 
   // Utils composables
   const { t } = useI18n();
@@ -180,7 +179,7 @@
   /**
    * Open the label form
    *
-   * @param label The label to edit
+   * @param label - The label to edit
    */
   function openLabelForm(label?: MetricLabel) {
     updatedLabel.value = label;
@@ -190,7 +189,7 @@
   /**
    * Remove a label
    *
-   * @param label The label to remove
+   * @param label - The label to remove
    */
   function removeLabel(label: MetricLabel) {
     try {
@@ -207,7 +206,7 @@
   /**
    * Upsert the label
    *
-   * @param label The label
+   * @param label - The label
    */
   function setLabel(label: MetricLabel) {
     try {

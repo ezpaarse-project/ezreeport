@@ -1,9 +1,9 @@
-import {
-  type ApiRequestOptions,
-  type ApiResponsePaginated,
-  type SdkPaginated,
-  apiRequestOptionsToQuery,
+import type {
+  ApiRequestOptions,
+  ApiResponsePaginated,
+  SdkPaginated,
 } from '~/lib/api';
+import { apiRequestOptionsToQuery } from '~/lib/api';
 import { client } from '~/lib/fetch';
 import { transformCreated } from '~/lib/transform';
 

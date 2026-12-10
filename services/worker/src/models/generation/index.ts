@@ -14,9 +14,10 @@ import { add, differenceInMilliseconds, format } from '@ezreeport/dates';
 import config from '~/lib/config';
 import { appLogger } from '~/lib/logger';
 
+import type { RenderEventMap } from '~/models/render';
 import TypedError from '~/models/errors';
 import { fetchElastic } from '~/models/fetch';
-import { type RenderEventMap, renderPdfWithVega } from '~/models/render';
+import { renderPdfWithVega } from '~/models/render';
 
 import { createReportWriteStream } from '../rpc/client/files';
 import TemplateError from './errors';
@@ -26,8 +27,8 @@ const { ttl } = config.report;
 /**
  * Prepare report by ensuring paths, namespace and prepare result
  *
- * @param data The generation data
- * @param startTime When the generation started
+ * @param data - The generation data
+ * @param startTime - When the generation started
  *
  * @returns The paths and the initial result
  */
@@ -80,7 +81,7 @@ function prepareReport(
 /**
  * Resolve whole report template
  *
- * @param data The generation data
+ * @param data - The generation data
  *
  * @returns Resolved template
  */
@@ -126,10 +127,10 @@ function resolveReportTemplate(
 /**
  * Handle errors that happen while generating, and put it in result
  *
- * @param err The error
- * @param result The result
- * @param logger The current logger
- * @param startTime When the generation started
+ * @param err - The error
+ * @param result - The result
+ * @param logger - The current logger
+ * @param startTime - When the generation started
  */
 function handleReportError(
   err: unknown,
@@ -181,7 +182,7 @@ function handleReportError(
 /**
  * Shorthand to stringify an object
  *
- * @param obj The object
+ * @param obj - The object
  *
  * @returns Stringified object
  */
@@ -203,8 +204,8 @@ export type GenerationEventMap = RenderEventMap & {
 /**
  * Generate report
  *
- * @param data The report data
- * @param events Event handler
+ * @param data - The report data
+ * @param events - Event handler
  *
  * @fires #start When generation starts
  * @fires #resolve:template When template is resolved
@@ -233,10 +234,10 @@ export async function generateReport(
   /**
    * Send file to remote storage
    *
-   * @param data The file content
-   * @param filename The file name
-   * @param taskId The id of the task
-   * @param destroyAt When the file should be deleted
+   * @param data - The file content
+   * @param filename - The file name
+   * @param taskId - The id of the task
+   * @param destroyAt - When the file should be deleted
    *
    * @returns Promise resolving when file is sent
    */
@@ -322,6 +323,7 @@ export async function generateReport(
         layouts: template.layouts,
         recurrence: data.task.recurrence,
       },
+      // @ts-expect-error - events mismatch
       events
     );
     logger.debug({

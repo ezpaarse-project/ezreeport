@@ -4,11 +4,8 @@ import type {
   TemplateFilter,
 } from '~/modules/templates';
 
-import {
-  type LayoutHelper,
-  createLayoutHelperFrom,
-  layoutHelperToJSON,
-} from './layouts';
+import type { LayoutHelper } from './layouts';
+import { createLayoutHelperFrom, layoutHelperToJSON } from './layouts';
 
 export interface TemplateBodyHelper {
   readonly version: number;

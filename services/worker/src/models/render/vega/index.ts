@@ -59,9 +59,9 @@ export async function initVegaEngine(): Promise<void> {
 /**
  * Parse given title with handlebars vars. It's weird because Vega's title can be a lot of things
  *
- * @param title The Vega title
- * @param data The data given to the figure
- * @param dataKey The optional key to access data
+ * @param title - The Vega title
+ * @param data - The data given to the figure
+ * @param dataKey - The optional key to access data
  *
  * @returns The title to print
  */
@@ -91,7 +91,7 @@ export const parseTitle = (
 /**
  * Transform a Vega-lite spec into a Vega view. Useful when rendering.
  *
- * @param spec The Vega-lite spec
+ * @param spec - The Vega-lite spec
  * @returns The vega View
  */
 export const createVegaView = (

@@ -1,7 +1,5 @@
-import {
-  type MdImgRemoteRequestor,
-  MdParser,
-} from '@ezpaarse-project/jspdf-md';
+import type { MdImgRemoteRequestor } from '@ezpaarse-project/jspdf-md';
+import { MdParser } from '@ezpaarse-project/jspdf-md';
 
 import { http } from '~/lib/http-requests';
 import { appLogger } from '~/lib/logger';
@@ -9,11 +7,11 @@ import { appLogger } from '~/lib/logger';
 import type { PDFReport } from '~/models/render/pdf/types';
 import type { Position } from '~/models/render/types';
 
-type MdParams = {
+interface MdParams {
   start: Position;
   width: number;
   height: number;
-};
+}
 
 export type InputMdParams = Omit<MdParams, 'width' | 'height' | 'start'>;
 
@@ -31,8 +29,8 @@ const mdLogger: Console = {
 /**
  * The method used to fetch images
  *
- * @param url The url of the ressource
- * @param method The method used to get the ressource
+ * @param url - The url of the ressource
+ * @param method - The method used to get the ressource
  *
  * @returns The data fetched
  */
@@ -55,9 +53,9 @@ const fetcher: MdImgRemoteRequestor = async (url, method) => {
 /**
  * Add text (as Markdown) to PDF
  *
- * @param doc The PDF report
- * @param data The data (the text to show)
- * @param params Other params
+ * @param doc - The PDF report
+ * @param data - The data (the text to show)
+ * @param params - Other params
  */
 export const addMdToPDF = async (
   doc: PDFReport,

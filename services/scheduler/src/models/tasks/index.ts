@@ -1,15 +1,16 @@
+import type { TaskType } from '@ezreeport/models/tasks';
 import { endOfDay } from '@ezreeport/dates';
 import { calcNextDateFromRecurrence } from '@ezreeport/models/lib/periods';
 import { ensureSchema } from '@ezreeport/models/lib/zod';
 import { RecurrenceOffset } from '@ezreeport/models/recurrence';
-import { Task, type TaskType } from '@ezreeport/models/tasks';
+import { Task } from '@ezreeport/models/tasks';
 
 import prisma from '~/lib/prisma';
 
 /**
  * Get tasks to generate for a day
  *
- * @param day The day
+ * @param day - The day
  *
  * @returns The tasks with their data
  */
@@ -33,10 +34,10 @@ export async function getTasksToGenerate(day: Date) {
 /**
  * Update task data after generation
  *
- * @param id Task's id
- * @param lastRun Last run date
- * @param nextRun Next run date
- * @param enabled Is task enabled
+ * @param id - Task's id
+ * @param lastRun - Last run date
+ * @param nextRun - Next run date
+ * @param enabled - Is task enabled
  *
  * @returns The updated task
  */

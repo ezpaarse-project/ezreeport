@@ -1,4 +1,5 @@
-import { Cron, type CronType } from '@ezreeport/models/crons';
+import type { CronType } from '@ezreeport/models/crons';
+import { Cron } from '@ezreeport/models/crons';
 import { RPCClient } from '@ezreeport/rpc/client';
 
 import type rabbitmq from '~/lib/rabbitmq';

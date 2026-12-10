@@ -28,7 +28,7 @@ export type CustomLayer = Omit<Layer, 'mark'> & {
   mark: Omit<Layer['mark'], 'type'>;
 };
 
-export type VegaParams = {
+export interface VegaParams {
   // Auto fields
   /**
    * Width of the graph, should match PDF viewport
@@ -55,19 +55,19 @@ export type VegaParams = {
     showLabel?: boolean;
     minValue?: number;
   };
-};
+}
 
-type ArcRadius = {
+interface ArcRadius {
   outer: number;
   inner: number;
   center: number;
-};
+}
 
-type PartialFigureSpec = {
+interface PartialFigureSpec {
   layer: Layer[];
   encoding: Encoding;
   data?: unknown[];
-};
+}
 
 /**
  * Ratio between outer and inner radius.
@@ -78,7 +78,7 @@ const RADIUS_OUTER_INNER_RATIO = 0.5;
 /**
  * Calculate arc radius
  *
- * @param params The params of the figure
+ * @param params - The params of the figure
  *
  * @returns Arc radius
  */
@@ -97,8 +97,8 @@ function calcRadius(params: VegaParams): ArcRadius {
  *
  * If more than 3/4 label's data is date, consider whole axis as a date
  *
- * @param data The data to display
- * @param field The path to the date field
+ * @param data - The data to display
+ * @param field - The path to the date field
  *
  * @returns Is label of data is a date
  */
@@ -116,9 +116,9 @@ function isLabelDates(data: FetchResultItem[]): boolean {
 /**
  * Prepare color scale
  *
- * @param type The type of figure
- * @param data The data to display
- * @param params The params of the figure
+ * @param type - The type of figure
+ * @param data - The data to display
+ * @param params - The params of the figure
  *
  * @returns The color scale
  */
@@ -167,10 +167,10 @@ function prepareDataWithDefaultDates(
 /**
  * Prepare color scale
  *
- * @param type The type of figure
- * @param data The data to display
- * @param params The params of the figure
- * @param colorFieldPath The path to the color field
+ * @param type - The type of figure
+ * @param data - The data to display
+ * @param params - The params of the figure
+ * @param colorFieldPath - The path to the color field
  *
  * @returns The color scale
  */
@@ -185,7 +185,7 @@ function prepareColorScale(
   const unusedColorsSet = new Set(colorScheme);
 
   const labels = new Set(data.map((el) => getLabel(el)));
-  if (labels.size <= 0) {
+  if (labels.size === 0) {
     return undefined;
   }
 
@@ -233,11 +233,11 @@ const calcSumOfData = (prev: number, item: FetchResultItem) => {
 /**
  * Prepare layers for data labels
  *
- * @param type The type of figure
- * @param data The data to display
- * @param params The params of the figure
- * @param radius The radius of an arc figure
- * @param valueAxis The axis with the values
+ * @param type - The type of figure
+ * @param data - The data to display
+ * @param params - The params of the figure
+ * @param radius - The radius of an arc figure
+ * @param valueAxis - The axis with the values
  *
  * @returns Layers for data labels
  */
@@ -441,9 +441,9 @@ function prepareDataLabelsLayers(
 /**
  * Prepare data layer
  *
- * @param type The type of figure
- * @param data The data to display
- * @param params The params of the figure
+ * @param type - The type of figure
+ * @param data - The data to display
+ * @param params - The params of the figure
  *
  * @returns The layer for data
  */
@@ -465,8 +465,8 @@ const prepareDataLayer = (
 /**
  * Merge data layer and layers
  *
- * @param dataLayer The layer that contains the data
- * @param layers The layers to merge
+ * @param dataLayer - The layer that contains the data
+ * @param layers - The layers to merge
  *
  * @returns The layers ready to be used in a vega-lite spec
  */
@@ -487,9 +487,9 @@ type CreateSpecFnc = (
 /**
  * Create a vega-lite spec for a arc chart from ezREEPORT's params
  *
- * @param type The type of figure
- * @param data The data to display
- * @param params The params of the figure
+ * @param type - The type of figure
+ * @param data - The data to display
+ * @param params - The params of the figure
  *
  * @returns Partial vega-lite spec
  */
@@ -535,9 +535,9 @@ export const createArcSpec: CreateSpecFnc = (type, data, params) => {
 /**
  * Create a vega-lite spec for a bar chart from ezREEPORT's params
  *
- * @param type The type of figure
- * @param data The data to display
- * @param params The params of the figure
+ * @param type - The type of figure
+ * @param data - The data to display
+ * @param params - The params of the figure
  *
  * @returns Partial vega-lite spec
  */
@@ -611,9 +611,9 @@ export const createBarSpec: CreateSpecFnc = (type, data, params) => {
 /**
  * Create a vega-lite spec for line graph from ezREEPORT's params
  *
- * @param type The type of figure
- * @param data The data to display
- * @param params The params of the figure
+ * @param type - The type of figure
+ * @param data - The data to display
+ * @param params - The params of the figure
  *
  * @returns Partial vega-lite spec
  */
@@ -682,9 +682,9 @@ export const createLineSpec: CreateSpecFnc = (type, data, params) => {
 /**
  * Create a vega-lite spec for generic graph from ezREEPORT's params
  *
- * @param type The type of figure
- * @param data The data to display
- * @param params The params of the figure
+ * @param type - The type of figure
+ * @param data - The data to display
+ * @param params - The params of the figure
  *
  * @returns Partial vega-lite spec
  */

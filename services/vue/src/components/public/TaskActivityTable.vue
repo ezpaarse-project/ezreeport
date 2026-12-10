@@ -236,7 +236,7 @@
       return eachDayOfInterval({ end, start });
     },
     set: (range) => {
-      if (!range || range.length <= 0) {
+      if (!range || range.length === 0) {
         filters.value['createdAt.from'] = undefined;
         filters.value['createdAt.to'] = undefined;
         return;

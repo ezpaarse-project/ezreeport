@@ -11,15 +11,12 @@ import {
 } from '@ezreeport/models/lib/periods';
 import { z } from '@ezreeport/models/lib/zod';
 
+import type { ReportPeriodType } from '~/models/reports/types';
 import { Access } from '~/models/access';
 import { ConflictError, NotFoundError } from '~/models/errors';
 import { getNamespace } from '~/models/namespaces';
 import { queueGeneration } from '~/models/queues/report/generation';
-import {
-  InputManualReport,
-  ReportFilesOfTask,
-  type ReportPeriodType,
-} from '~/models/reports/types';
+import { InputManualReport, ReportFilesOfTask } from '~/models/reports/types';
 import { getAllReports } from '~/models/rpc/client/files';
 import { getTask } from '~/models/tasks';
 import { getTemplate } from '~/models/templates';

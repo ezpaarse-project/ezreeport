@@ -84,10 +84,10 @@
   }>();
 
   // Components events
-  const emit = defineEmits<{
+  const emit = defineEmits<
     // oxlint-disable-next-line typescript/unified-signatures
-    (event: 'index:valid', value: string): void;
-  }>();
+    (event: 'index:valid', value: string) => void
+  >();
 
   // Utils composables
   const { t } = useI18n();

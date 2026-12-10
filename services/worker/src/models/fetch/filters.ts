@@ -1,13 +1,14 @@
 import type { estypes as ElasticTypes } from '@elastic/elasticsearch';
 
+import type { Interval } from '@ezreeport/dates';
 import type { FilterType } from '@ezreeport/models/templates';
-import { type Interval, formatISO } from '@ezreeport/dates';
+import { formatISO } from '@ezreeport/dates';
 import { ensureArray } from '@ezreeport/models/lib/utils';
 
 /**
  * Transform a filter to ElasticSearch's format
  *
- * @param filter The filter
+ * @param filter - The filter
  *
  * @returns Filter in ElasticSearch format
  */
@@ -32,10 +33,10 @@ function prepareEsFilter(
 /**
  * Prepare ElasticSearch query (filters)
  *
- * @param filters The filters to apply
- * @param period The period data of the report
- * @param period.value The period of the report
- * @param period.dateField The date field of the ES index
+ * @param filters - The filters to apply
+ * @param period - The period data of the report
+ * @param period.value - The period of the report
+ * @param period.dateField - The date field of the ES index
  *
  * @returns ElasticSearch query
  */

@@ -1,13 +1,13 @@
 import { parseISO } from 'date-fns';
 
-import {
-  type ApiDeletedResponse,
-  type ApiRequestOptions,
-  type ApiResponse,
-  type ApiResponsePaginated,
-  type SdkPaginated,
-  apiRequestOptionsToQuery,
+import type {
+  ApiDeletedResponse,
+  ApiRequestOptions,
+  ApiResponse,
+  ApiResponsePaginated,
+  SdkPaginated,
 } from '~/lib/api';
+import { apiRequestOptionsToQuery } from '~/lib/api';
 import { client } from '~/lib/fetch';
 import { transformCreatedUpdated } from '~/lib/transform';
 
@@ -68,8 +68,8 @@ assignPermission(getAllTasks, 'GET /tasks', true);
 /**
  * Get task info
  *
- * @param taskOrId Task or Task's id
- * @param include Fields to include
+ * @param taskOrId - Task or Task's id
+ * @param include - Fields to include
  *
  * @returns Task info
  */
@@ -93,7 +93,7 @@ assignPermission(getTask, 'GET /tasks/:id', true);
 /**
  * Create a new task
  *
- * @param task Task's data
+ * @param task - Task's data
  *
  * @returns Created task's info
  */
@@ -110,7 +110,7 @@ assignPermission(createTask, 'POST /tasks', true);
 /**
  * Update or create a task
  *
- * @param task Task's data **with id**
+ * @param task - Task's data **with id**
  *
  * @returns Updated/Created Task's info
  */
@@ -130,7 +130,7 @@ assignPermission(upsertTask, 'PUT /tasks/:id', true);
 /**
  * Delete a task
  *
- * @param taskOrId Task or Task's id
+ * @param taskOrId - Task or Task's id
  *
  * @returns Whether the task was deleted
  */
@@ -153,7 +153,7 @@ assignPermission(deleteTask, 'DELETE /tasks/:id', true);
 /**
  * Unlink a task from it's template
  *
- * @param taskOrId Task or Task's id
+ * @param taskOrId - Task or Task's id
  *
  * @returns Updated task
  */

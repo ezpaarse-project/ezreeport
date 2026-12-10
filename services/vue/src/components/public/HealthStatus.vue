@@ -73,9 +73,10 @@
 </template>
 
 <script setup lang="ts">
+  import type { ApiService, ApiStatus } from '~sdk/health';
   import { mdiRefresh } from '@mdi/js';
   import { version as sdkVersion } from '~sdk';
-  import { type ApiService, type ApiStatus, getStatus } from '~sdk/health';
+  import { getStatus } from '~sdk/health';
 
   import { version } from '~/../package.json';
 

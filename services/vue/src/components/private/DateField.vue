@@ -52,9 +52,7 @@
     readonly?: boolean;
   }>();
 
-  const emit = defineEmits<{
-    (event: 'update:modelValue', value: Date): void;
-  }>();
+  const emit = defineEmits<(event: 'update:modelValue', value: Date) => void>();
 
   const { formatDateWithTZ } = useDateLocale();
 

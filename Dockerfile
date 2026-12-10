@@ -1,13 +1,9 @@
 # region Common
 
 # Base image for node, enable usage of pnpm and allow to run apps
-FROM node:24.22.1-alpine3.24 AS base
+FROM node:26.15.0-alpine3.24 AS base
 LABEL maintainer="ReadMetrics <ezteam@couperin.org>"
 LABEL org.opencontainers.image.source="https://github.com/ezpaarse-project/ezreeport"
-
-ENV PNPM_HOME="/pnpm" \
-    TURBO_CACHE_DIR="/turbo" \
-    PATH="$PNPM_HOME:$PATH"
 
 # Update APK registry
 RUN apk update \
@@ -21,14 +17,20 @@ RUN apk update \
 FROM base AS pnpm
 WORKDIR /usr/src
 
+ENV PNPM_HOME="/pnpm" \
+    TURBO_CACHE_DIR="/turbo"
+
+# Install pnpm
+COPY --from=ghcr.io/pnpm/pnpm:12-alpine /opt/pnpm /opt/pnpm
+RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
+
 # Install node-canvas build dependencies
 # see https://github.com/Automattic/node-canvas/issues/866
 RUN apk add --no-cache build-base g++ cairo-dev jpeg-dev pango-dev pixman-dev librsvg-dev
 
 COPY . .
 
-RUN corepack enable && corepack install
-
+# Install dependencies
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm ci
 
 # endregion

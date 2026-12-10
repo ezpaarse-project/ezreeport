@@ -1,11 +1,11 @@
-import {
-  type ApiDeletedResponse,
-  type ApiRequestOptions,
-  type ApiResponse,
-  type ApiResponsePaginated,
-  type SdkPaginated,
-  apiRequestOptionsToQuery,
+import type {
+  ApiDeletedResponse,
+  ApiRequestOptions,
+  ApiResponse,
+  ApiResponsePaginated,
+  SdkPaginated,
 } from '~/lib/api';
+import { apiRequestOptionsToQuery } from '~/lib/api';
 import { client } from '~/lib/fetch';
 import { transformCreatedUpdated } from '~/lib/transform';
 
@@ -47,7 +47,7 @@ assignPermission(getAllTemplates, 'GET /templates', true);
 /**
  * Get template info
  *
- * @param templateOrId Template or Template's id
+ * @param templateOrId - Template or Template's id
  *
  * @returns Template info
  */
@@ -74,7 +74,7 @@ assignPermission(getTemplate, 'GET /templates/:id', true);
 /**
  * Create a new template
  *
- * @param template Template's data
+ * @param template - Template's data
  *
  * @returns Created template's info
  */
@@ -96,7 +96,7 @@ assignPermission(createTemplate, 'POST /templates');
 /**
  * Update or create a template
  *
- * @param template Template's data **with id**
+ * @param template - Template's data **with id**
  *
  * @returns Updated/Created Template's info
  */
@@ -119,7 +119,7 @@ assignPermission(upsertTemplate, 'PUT /templates/:id');
 /**
  * Delete a template
  *
- * @param templateOrId Template or Template's id
+ * @param templateOrId - Template or Template's id
  *
  * @returns Whether the template was deleted
  */

@@ -17,10 +17,8 @@
 <script setup lang="ts">
   import { mdiFormTextbox } from '@mdi/js';
 
-  import {
-    type InnerBaseAggregation,
-    aggregationFieldTypes,
-  } from '~/lib/aggregations';
+  import type { InnerBaseAggregation } from '~/lib/aggregations';
+  import { aggregationFieldTypes } from '~/lib/aggregations';
 
   // Component props
   const props = defineProps<{
@@ -35,10 +33,10 @@
   }>();
 
   // Component events
-  defineEmits<{
+  defineEmits<
     /** Aggregation updated */
-    (event: 'update:modelValue', value: string): void;
-  }>();
+    (event: 'update:modelValue', value: string) => void
+  >();
 
   // Utils composables
   const { getOptionsFromMapping } = useTemplateEditor();

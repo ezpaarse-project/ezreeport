@@ -78,7 +78,10 @@
   import type { TemplateFilter, TemplateFilterMap } from '~sdk/helpers/filters';
   import { mdiFilter, mdiImport, mdiPlus } from '@mdi/js';
 
-  type FilterWithKey = { key: string; filter: TemplateFilter };
+  interface FilterWithKey {
+    key: string;
+    filter: TemplateFilter;
+  }
 
   // Components props
   const props = defineProps<{
@@ -89,10 +92,10 @@
   }>();
 
   // Components events
-  const emit = defineEmits<{
+  const emit = defineEmits<
     /** Updated filters */
-    (event: 'update:modelValue', value: TemplateFilterMap): void;
-  }>();
+    (event: 'update:modelValue', value: TemplateFilterMap) => void
+  >();
 
   /** Should show the filter form */
   const isFormVisible = ref(false);
@@ -111,7 +114,7 @@
   /**
    * Open the filter form
    *
-   * @param filter The filter to edit
+   * @param filter - The filter to edit
    */
   function openFilterForm(filter?: FilterWithKey): void {
     updatedFilter.value = filter;
@@ -121,7 +124,7 @@
   /**
    * Upsert the filter
    *
-   * @param filter The filter to set
+   * @param filter - The filter to set
    */
   function setFilter(filter: TemplateFilter): void {
     props.modelValue.set(updatedFilter.value?.key ?? filter.name, filter);
@@ -133,7 +136,7 @@
   /**
    * Replace all filters
    *
-   * @param filters The filters
+   * @param filters - The filters
    */
   function replaceFilters(filters: TemplateFilter[]): void {
     props.modelValue.clear();
@@ -147,7 +150,7 @@
   /**
    * Delete a filter
    *
-   * @param key The filter's key
+   * @param key - The filter's key
    */
   function deleteFilter(key: string): void {
     props.modelValue.delete(key);

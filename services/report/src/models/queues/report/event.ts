@@ -3,8 +3,9 @@ import { Generation } from '@ezreeport/models/generations';
 import { parseJSONMessage } from '@ezreeport/rabbitmq';
 
 import type rabbitmq from '~/lib/rabbitmq';
+import type { Namespace } from '~/lib/sockets';
 import { appLogger } from '~/lib/logger';
-import { type Namespace, getWSNamespace } from '~/lib/sockets';
+import { getWSNamespace } from '~/lib/sockets';
 
 import { getTask } from '~/models/tasks';
 

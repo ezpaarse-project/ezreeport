@@ -5,8 +5,9 @@ import { appLogger } from '~/lib/logger';
 import prisma from '~/lib/prisma';
 
 import type { PaginationType } from '~/models/pagination/types';
+import type { TemplateTagType } from '~/models/templates/types';
 import { buildPaginatedRequest } from '~/models/pagination';
-import { TemplateTag, type TemplateTagType } from '~/models/templates/types';
+import { TemplateTag } from '~/models/templates/types';
 
 import type {
   InputTemplateTagType,
@@ -33,7 +34,7 @@ function applyFilters(
 /**
  * Get all tags
  *
- * @param pagination Pagination options
+ * @param pagination - Pagination options
  *
  * @returns All tags following pagination
  */
@@ -65,7 +66,7 @@ export async function getAllTemplateTags(
 /**
  * Get one tag
  *
- * @param id The tag's id
+ * @param id - The tag's id
  *
  * @returns The found tag, or `null` if not found
  */
@@ -82,7 +83,7 @@ export async function getTemplateTag(
 /**
  * Create a new tag, throws if constraint is broken
  *
- * @param data The tag's data
+ * @param data - The tag's data
  *
  * @returns The created tag
  */
@@ -103,8 +104,8 @@ export async function createTemplateTag(
 /**
  * Edit a tag, throws if tag doesn't exists or if constraint is broken
  *
- * @param id Template's id
- * @param data The tag's data
+ * @param id - Template's id
+ * @param data - The tag's data
  *
  * @returns The edited tag
  */
@@ -126,7 +127,7 @@ export async function editTemplateTag(
 /**
  * Delete a tag, throws if tag doesn't exists
  *
- * @param id tag's id
+ * @param id - tag's id
  *
  * @returns The deleted tag
  */
@@ -145,7 +146,7 @@ export async function deleteTemplateTag(id: string): Promise<TemplateTagType> {
 /**
  * Get count of tags
  *
- * @param filters tag filters
+ * @param filters - tag filters
  *
  * @returns Count of tags
  */
@@ -170,7 +171,7 @@ export async function countTemplateTags(
 /**
  * Get if tag exists
  *
- * @param id The tag's id
+ * @param id - The tag's id
  *
  * @returns True if tag exists
  */

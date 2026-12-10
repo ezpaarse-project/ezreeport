@@ -78,15 +78,15 @@
 </template>
 
 <script setup lang="ts">
+  import type { LayoutHelper } from '~sdk/helpers/layouts';
+  import type { TemplateBodyHelper } from '~sdk/helpers/templates';
   import { mdiFormatPageBreak, mdiGrid, mdiPlus, mdiSelection } from '@mdi/js';
   import {
-    type LayoutHelper,
     createLayoutHelper,
     createLayoutHelperFrom,
     layoutHelperToJSON,
   } from '~sdk/helpers/layouts';
   import {
-    type TemplateBodyHelper,
     addLayoutOfHelper,
     removeLayoutOfHelper,
     updateLayoutOfHelper,

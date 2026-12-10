@@ -1,8 +1,10 @@
 import type { Logger } from 'pino';
 
-import { parseJSONMessage, type rabbitmq } from '@ezreeport/rabbitmq';
+import type { rabbitmq } from '@ezreeport/rabbitmq';
+import { parseJSONMessage } from '@ezreeport/rabbitmq';
 
-import { Heartbeat, type HeartbeatType } from '../types';
+import type { HeartbeatType } from '../types';
+import { Heartbeat } from '../types';
 import { HeartbeatManager } from './Manager';
 
 export class HeartbeatListener extends HeartbeatManager {

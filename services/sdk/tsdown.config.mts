@@ -2,6 +2,7 @@ import { defineConfig } from 'tsdown';
 
 const isReleaseMode = process.env.NODE_ENV === 'release';
 
+// oxlint-disable-next-line import/no-default-export
 export default defineConfig({
   alias: {
     '~': 'src/',

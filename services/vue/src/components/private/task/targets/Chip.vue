@@ -58,7 +58,7 @@
   // Utils composables
   const { t } = useI18n();
   const clipboard = useClipboard();
-  import { mdiMailbox, mdiCheck, mdiContentCopy } from '@mdi/js';
+  import { mdiCheck, mdiContentCopy, mdiMailbox } from '@mdi/js';
 
   const isCopied = ref(false);
 

@@ -213,6 +213,7 @@
 </template>
 
 <script setup lang="ts">
+  import type { AnyFigureHelper } from '~sdk/helpers/figures';
   import {
     mdiCheck,
     mdiClose,
@@ -226,7 +227,6 @@
     mdiPlus,
   } from '@mdi/js';
   import {
-    type AnyFigureHelper,
     createFigureHelper,
     createMdFigureHelper,
     isFigureHelperMarkdown,
@@ -256,10 +256,10 @@
   }>();
 
   // Components events
-  const emit = defineEmits<{
+  const emit = defineEmits<
     /** Updated figure */
-    (event: 'update:modelValue', value: AnyFigureHelper): void;
-  }>();
+    (event: 'update:modelValue', value: AnyFigureHelper) => void
+  >();
 
   // Utils composables
   const { t } = useI18n();

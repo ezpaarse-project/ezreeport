@@ -5,7 +5,7 @@ import type { RecurrenceType } from '@ezreeport/models/recurrence';
 /**
  * Calculate interval needed for Elastic's aggregations
  *
- * @param recurrence The recurrence
+ * @param recurrence - The recurrence
  *
  * @returns The interval
  */
@@ -33,7 +33,7 @@ export function calcElasticIntervalFromRecurrence(
 /**
  * Calculate format needed for Vega
  *
- * @param recurrence The recurrence
+ * @param recurrence - The recurrence
  *
  * @returns The interval
  */

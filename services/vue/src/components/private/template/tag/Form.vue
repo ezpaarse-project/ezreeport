@@ -77,10 +77,10 @@
   }>();
 
   // Components events
-  defineEmits<{
+  defineEmits<
     /** Updated tag */
-    (event: 'update:modelValue', value: TemplateTag | InputTemplateTag): void;
-  }>();
+    (event: 'update:modelValue', value: TemplateTag | InputTemplateTag) => void
+  >();
 
   /** Is form valid */
   const isValid = shallowRef(false);

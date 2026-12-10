@@ -1,4 +1,5 @@
-import { Generation, type GenerationType } from '@ezreeport/models/generations';
+import type { GenerationType } from '@ezreeport/models/generations';
+import { Generation } from '@ezreeport/models/generations';
 import { parseJSONMessage } from '@ezreeport/rabbitmq';
 
 import type rabbitmq from '~/lib/rabbitmq';
@@ -20,7 +21,7 @@ const generationEndedCache = new Map<string, NodeJS.Timeout>();
 /**
  * Check if generation is finished
  *
- * @param data The generation
+ * @param data - The generation
  *
  * @returns Is the generation finished
  */
@@ -30,7 +31,7 @@ const generationFinished = (data: GenerationType): boolean =>
 /**
  * Check if generation is finished, debounce using locks
  *
- * @param data The generation
+ * @param data - The generation
  *
  * @returns Is the generation finished and if lock is free
  */

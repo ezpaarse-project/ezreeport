@@ -9,7 +9,8 @@ import { parseJSONMessage } from '@ezreeport/rabbitmq';
 import type rabbitmq from '~/lib/rabbitmq';
 import { appLogger } from '~/lib/logger';
 
-import { type GenerationEventMap, generateReport } from '~/models/generation';
+import type { GenerationEventMap } from '~/models/generation';
+import { generateReport } from '~/models/generation';
 
 import { sendEvent } from './event';
 import { sendReport } from './send';
