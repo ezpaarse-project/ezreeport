@@ -20,7 +20,7 @@
     </template>
 
     <template #text>
-      <v-form ref="formRef" v-model="isValid">
+      <v-form ref="formRef" v-model="isValid" @submit.prevent>
         <EditorAggregationFormFilters
           v-if="isFiltersAggregation(modelValue)"
           v-model="modelValue"

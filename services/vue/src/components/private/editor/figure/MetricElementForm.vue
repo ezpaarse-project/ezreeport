@@ -8,7 +8,7 @@
     :prepend-icon="mdiPlaylistPlus"
   >
     <template #text>
-      <v-form ref="formRef" v-model="isValid">
+      <v-form ref="formRef" v-model="isValid" @submit.prevent>
         <v-row>
           <v-col>
             <EditorAggregationForm v-model="label.aggregation" type="metric" />

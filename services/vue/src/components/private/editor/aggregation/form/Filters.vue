@@ -76,7 +76,7 @@
           :prepend-icon="mdiFormatListBulletedSquare"
         >
           <template #text>
-            <v-form v-model="isValid">
+            <v-form v-model="isValid" @submit.prevent>
               <v-row>
                 <v-col v-if="editedItem" cols="12">
                   <v-text-field

@@ -20,7 +20,7 @@
     </template>
 
     <template #text>
-      <v-form ref="formRef" v-model="isFormValid">
+      <v-form ref="formRef" v-model="isFormValid" @submit.prevent>
         <v-row>
           <v-col>
             <v-autocomplete

@@ -8,7 +8,7 @@
     :prepend-icon="modelValue ? mdiTagEdit : mdiTagPlus"
   >
     <template #text>
-      <v-form ref="formRef" v-model="isValid">
+      <v-form ref="formRef" v-model="isValid" @submit.prevent>
         <v-row>
           <v-col>
             <v-text-field
